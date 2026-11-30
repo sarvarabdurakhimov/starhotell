@@ -10,9 +10,6 @@ import {
   IconBuilding,
   IconPlus,
   IconMapPin,
-  IconArrowRight,
-  IconCrown,
-  IconBriefcase,
 } from "@tabler/icons-react";
 
 
@@ -107,7 +104,7 @@ export default function DashboardPage() {
                 href={`/hotels/${hotel.id}`}
                 className="w-full inline-flex items-center justify-center gap-2 py-2 px-4 bg-stone-900 hover:bg-stone-800 text-white rounded text-xs font-semibold transition"
               >
-                Kirish <IconArrowRight className="w-3.5 h-3.5 text-amber-400" />
+                Kirish
               </Link>
             </div>
           </div>

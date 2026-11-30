@@ -8,7 +8,7 @@ export default function AuthLayout({
   return (
     <div className="min-h-screen flex flex-col justify-center py-12 sm:px-6 lg:px-8 bg-stone-100">
       <div className="sm:mx-auto sm:w-full sm:max-w-md text-center">
-        <Link href="/" className="inline-flex items-center gap-2">
+        <Link href="/" className="inline-flex items-center gap-2 hover:opacity-80 transition">
           <img src="/logo.png" alt="StarHotel" className="w-24 h-24 object-contain" />
         </Link>
       </div>

@@ -5,12 +5,12 @@ from apps.common.models import TimestampedModel
 
 
 class HotelRole(models.TextChoices):
-    OWNER = 'owner', 'Owner'
-    MANAGER = 'manager', 'Manager'
-    RECEPTIONIST = 'receptionist', 'Receptionist'
-    HOUSEKEEPING = 'housekeeping', 'Housekeeping Staff'
-    FINANCE = 'finance', 'Finance Staff'
-    AUDITOR = 'auditor', 'Read-only Auditor'
+    OWNER = 'owner', 'Boshliq'
+    MANAGER = 'manager', 'Meneger'
+    RECEPTIONIST = 'receptionist', 'Qabulxona'
+    HOUSEKEEPING = 'housekeeping', 'Tozalovchi'
+    FINANCE = 'finance', 'Moliya xodimi'
+    AUDITOR = 'auditor', 'Auditor'
 
 
 class HotelMembership(TimestampedModel):

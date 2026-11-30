@@ -17,7 +17,6 @@ import {
   IconBriefcase,
   IconBuildingCommunity,
   IconCalendar,
-  IconChevronRight,
   IconCircleCheck,
   IconClock,
   IconCash,
@@ -193,9 +192,9 @@ export default function HotelDashboardPage() {
           <button
             onClick={handleExportCSV}
             className="px-3 py-2 bg-stone-900 hover:bg-stone-800 text-white rounded text-xs font-semibold flex items-center gap-1.5 shadow transition"
-            title="CSV yuklab olish"
+            title="Jadvalni yuklab olish"
           >
-            <IconDownload className="w-3.5 h-3.5 text-amber-400" /> CSV
+            <IconDownload className="w-3.5 h-3.5 text-amber-400" /> Jadval
           </button>
         </div>
       </div>
@@ -239,60 +238,60 @@ export default function HotelDashboardPage() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {/* A. Bugungi Tushum */}
-          <div className="bg-white p-5 rounded border border-stone-200 shadow-sm relative overflow-hidden">
-            <div className="flex items-center justify-between text-xs text-stone-500 font-bold uppercase tracking-wider">
+          <div className="group bg-white hover:bg-stone-900 p-5 rounded border border-stone-200 hover:border-stone-900 shadow-sm hover:shadow-md relative overflow-hidden transition-colors duration-200">
+            <div className="flex items-center justify-between text-xs text-stone-500 group-hover:text-stone-300 font-bold uppercase tracking-wider transition-colors">
               <span>Bugun</span>
             </div>
             <div className="mt-3 flex items-baseline gap-2">
-              <span className="text-2xl font-serif font-bold text-stone-900">
+              <span className="text-2xl font-serif font-bold text-stone-900 group-hover:text-white transition-colors">
                 {somNumber(kpis.today_revenue)}
               </span>
-              <span className="text-xs font-semibold text-stone-500">{currency}</span>
+              <span className="text-xs font-semibold text-stone-500 group-hover:text-stone-400 transition-colors">{currency}</span>
             </div>
           </div>
 
           {/* B. Tanlangan Davr Tushumi */}
-          <div className="bg-white p-5 rounded border border-stone-200 shadow-sm relative overflow-hidden">
-            <div className="flex items-center justify-between text-xs text-stone-500 font-bold uppercase tracking-wider">
+          <div className="group bg-white hover:bg-stone-900 p-5 rounded border border-stone-200 hover:border-stone-900 shadow-sm hover:shadow-md relative overflow-hidden transition-colors duration-200">
+            <div className="flex items-center justify-between text-xs text-stone-500 group-hover:text-stone-300 font-bold uppercase tracking-wider transition-colors">
               <span>Davr tushumi</span>
             </div>
             <div className="mt-3 flex items-baseline gap-2">
-              <span className="text-2xl font-serif font-bold text-stone-900">
+              <span className="text-2xl font-serif font-bold text-stone-900 group-hover:text-white transition-colors">
                 {somNumber(kpis.period_settled_revenue)}
               </span>
-              <span className="text-xs font-semibold text-stone-500">{currency}</span>
+              <span className="text-xs font-semibold text-stone-500 group-hover:text-stone-400 transition-colors">{currency}</span>
             </div>
-            <div className="mt-2 text-[11px] text-stone-500">
+            <div className="mt-2 text-[11px] text-stone-500 group-hover:text-stone-400 transition-colors">
               Bronlar: {money(kpis.period_booking_value)}
             </div>
           </div>
 
           {/* C. Qayd Etilgan Xarajatlar & Qaytarmalar */}
-          <div className="bg-white p-5 rounded border border-stone-200 shadow-sm relative overflow-hidden">
-            <div className="flex items-center justify-between text-xs text-stone-500 font-bold uppercase tracking-wider">
+          <div className="group bg-white hover:bg-stone-900 p-5 rounded border border-stone-200 hover:border-stone-900 shadow-sm hover:shadow-md relative overflow-hidden transition-colors duration-200">
+            <div className="flex items-center justify-between text-xs text-stone-500 group-hover:text-stone-300 font-bold uppercase tracking-wider transition-colors">
               <span>Xarajatlar</span>
             </div>
             <div className="mt-3 flex items-baseline gap-2">
-              <span className="text-2xl font-serif font-bold text-rose-800">
+              <span className="text-2xl font-serif font-bold text-rose-800 group-hover:text-rose-300 transition-colors">
                 -{somNumber(kpis.recorded_expenses)}
               </span>
-              <span className="text-xs font-semibold text-stone-500">{currency}</span>
+              <span className="text-xs font-semibold text-stone-500 group-hover:text-stone-400 transition-colors">{currency}</span>
             </div>
-            <div className="mt-2 text-[11px] text-stone-500 flex items-center justify-between">
+            <div className="mt-2 text-[11px] text-stone-500 group-hover:text-stone-400 transition-colors flex items-center justify-between">
               <span>Qaytarish: {money(kpis.refunds)}</span>
             </div>
           </div>
 
           {/* D. Hisoblangan Sof Foyda */}
-          <div className="bg-stone-900 text-white p-5 rounded border border-stone-800 shadow-md relative overflow-hidden">
-            <div className="flex items-center justify-between text-xs text-stone-300 font-bold uppercase tracking-wider">
-              <span className="text-amber-400">Sof foyda</span>
+          <div className="group bg-white hover:bg-stone-900 p-5 rounded border border-stone-200 hover:border-stone-900 shadow-sm hover:shadow-md relative overflow-hidden transition-colors duration-200">
+            <div className="flex items-center justify-between text-xs text-stone-500 group-hover:text-stone-300 font-bold uppercase tracking-wider transition-colors">
+              <span>Sof foyda</span>
             </div>
             <div className="mt-3 flex items-baseline gap-2">
-              <span className="text-2xl font-serif font-bold text-white">
+              <span className="text-2xl font-serif font-bold text-stone-900 group-hover:text-white transition-colors">
                 {somNumber(kpis.estimated_profit)}
               </span>
-              <span className="text-xs font-semibold text-stone-400">{currency}</span>
+              <span className="text-xs font-semibold text-stone-500 group-hover:text-stone-400 transition-colors">{currency}</span>
             </div>
           </div>
         </div>
@@ -310,12 +309,12 @@ export default function HotelDashboardPage() {
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-          <div className="bg-white p-4 rounded border border-stone-200 shadow-sm">
-            <span className="text-[11px] text-stone-500 font-bold uppercase block">Bandlik</span>
-            <div className="text-2xl font-serif font-bold text-stone-900 mt-1">
+          <div className="group bg-white hover:bg-stone-900 p-4 rounded border border-stone-200 hover:border-stone-900 shadow-sm hover:shadow-md transition-colors duration-200">
+            <span className="text-[11px] text-stone-500 group-hover:text-stone-300 font-bold uppercase block transition-colors">Bandlik</span>
+            <div className="text-2xl font-serif font-bold text-stone-900 group-hover:text-white mt-1 transition-colors">
               {kpis.occupancy_rate}%
             </div>
-            <div className="w-full bg-stone-100 h-2 rounded-full mt-2 overflow-hidden border border-stone-200">
+            <div className="w-full bg-stone-100 group-hover:bg-stone-700 h-2 rounded-full mt-2 overflow-hidden border border-stone-200 group-hover:border-stone-600 transition-colors">
               <div
                 className="bg-amber-600 h-2 rounded-full transition-all duration-500"
                 style={{ width: `${Math.min(kpis.occupancy_rate, 100)}%` }}
@@ -323,31 +322,31 @@ export default function HotelDashboardPage() {
             </div>
           </div>
 
-          <div className="bg-white p-4 rounded border border-stone-200 shadow-sm">
-            <span className="text-[11px] text-stone-500 font-bold uppercase block">Band</span>
-            <div className="text-2xl font-serif font-bold text-emerald-800 mt-1">
-              {kpis.occupied_rooms} <span className="text-xs font-sans font-normal text-stone-500">ta</span>
+          <div className="group bg-white hover:bg-stone-900 p-4 rounded border border-stone-200 hover:border-stone-900 shadow-sm hover:shadow-md transition-colors duration-200">
+            <span className="text-[11px] text-stone-500 group-hover:text-stone-300 font-bold uppercase block transition-colors">Band</span>
+            <div className="text-2xl font-serif font-bold text-emerald-800 group-hover:text-emerald-300 mt-1 transition-colors">
+              {kpis.occupied_rooms} <span className="text-xs font-sans font-normal text-stone-500 group-hover:text-stone-400">ta</span>
             </div>
-            <span className="text-[11px] text-stone-500 mt-1 block">
+            <span className="text-[11px] text-stone-500 group-hover:text-stone-400 mt-1 block transition-colors">
               Bo&apos;sh: {kpis.available_rooms}
             </span>
           </div>
 
-          <div className="bg-white p-4 rounded border border-stone-200 shadow-sm">
-            <span className="text-[11px] text-stone-500 font-bold uppercase block">Kelish / Ketish</span>
-            <div className="text-base font-bold text-stone-900 mt-2 flex items-center justify-between">
-              <span className="text-emerald-800 inline-flex items-center gap-1" title="Kelish">
+          <div className="group bg-white hover:bg-stone-900 p-4 rounded border border-stone-200 hover:border-stone-900 shadow-sm hover:shadow-md transition-colors duration-200">
+            <span className="text-[11px] text-stone-500 group-hover:text-stone-300 font-bold uppercase block transition-colors">Kelish / Ketish</span>
+            <div className="text-base font-bold text-stone-900 group-hover:text-white mt-2 flex items-center justify-between">
+              <span className="text-emerald-800 group-hover:text-emerald-300 transition-colors inline-flex items-center gap-1" title="Kelish">
                 <IconArrowDownRight className="w-4 h-4" /> {kpis.today_arrivals}
               </span>
-              <span className="text-amber-800 inline-flex items-center gap-1" title="Ketish">
+              <span className="text-amber-800 group-hover:text-amber-300 transition-colors inline-flex items-center gap-1" title="Ketish">
                 <IconArrowUpRight className="w-4 h-4" /> {kpis.today_departures}
               </span>
             </div>
           </div>
 
-          <div className="bg-white p-4 rounded border border-stone-200 shadow-sm">
-            <span className="text-[11px] text-stone-500 font-bold uppercase block">Qoldiq</span>
-            <div className="text-xl font-serif font-bold text-amber-900 mt-1">
+          <div className="group bg-white hover:bg-stone-900 p-4 rounded border border-stone-200 hover:border-stone-900 shadow-sm hover:shadow-md transition-colors duration-200">
+            <span className="text-[11px] text-stone-500 group-hover:text-stone-300 font-bold uppercase block transition-colors">Qoldiq</span>
+            <div className="text-xl font-serif font-bold text-amber-900 group-hover:text-amber-300 mt-1 transition-colors">
               {money(kpis.outstanding_balance)}
             </div>
           </div>
@@ -408,19 +407,10 @@ export default function HotelDashboardPage() {
 
             <div className="space-y-2 pt-2 border-t border-stone-200">
               <Link
-                href={`${base}/settings`}
-                className="flex items-center justify-between p-2.5 bg-white hover:bg-stone-100 rounded border border-stone-200 text-xs font-semibold text-stone-900 transition"
-              >
-                <span>Xodimlar va rollar</span>
-                <IconChevronRight className="w-4 h-4 text-stone-400" />
-              </Link>
-
-              <Link
                 href={`${base}/rooms`}
                 className="flex items-center justify-between p-2.5 bg-white hover:bg-stone-100 rounded border border-stone-200 text-xs font-semibold text-stone-900 transition"
               >
                 <span>Xonalar va narxlar</span>
-                <IconChevronRight className="w-4 h-4 text-stone-400" />
               </Link>
 
               <Link
@@ -428,7 +418,6 @@ export default function HotelDashboardPage() {
                 className="flex items-center justify-between p-2.5 bg-white hover:bg-stone-100 rounded border border-stone-200 text-xs font-semibold text-stone-900 transition"
               >
                 <span>Audit va hisobotlar</span>
-                <IconChevronRight className="w-4 h-4 text-stone-400" />
               </Link>
             </div>
           </div>

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { IconLogout, IconBriefcase, IconCrown, IconUser } from "@tabler/icons-react";
+import { IconLogout } from "@tabler/icons-react";
 import { apiClient } from "@/lib/api/client";
 import { clearSession, getSession, ROLE_BASE, ROLE_LABEL, Session, STAFF_ROLE_LABEL } from "@/lib/session";
 
@@ -33,7 +33,6 @@ export function DashboardNav({ user }: { user?: any }) {
   };
 
   const role = session?.role;
-  const RoleIcon = role === "manager" ? IconBriefcase : role === "staff" ? IconUser : IconCrown;
   const roleLabel = !session
     ? ""
     : session.role === "staff"
@@ -42,29 +41,23 @@ export function DashboardNav({ user }: { user?: any }) {
 
   return (
     <header className="h-16 border-b border-stone-200 bg-white px-6 flex items-center justify-between sticky top-0 z-40">
-      <Link href={role === "staff" ? ROLE_BASE.staff : "/dashboard"} className="flex items-center gap-2.5">
+      <Link href={role === "staff" ? ROLE_BASE.staff : "/dashboard"} className="flex items-center gap-2.5 hover:opacity-80 transition">
         <img src="/logo.png" alt="StarHotel" className="w-8 h-8 object-contain rounded" />
-        <span className="font-serif tracking-widest text-lg font-bold text-stone-900 uppercase">
+        <span className="font-serif tracking-wide text-lg font-bold text-stone-900">
           StarHotel
         </span>
       </Link>
 
       {session && (
         <div className="flex items-center gap-3">
-          <span
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded border text-xs font-semibold ${
-              role === "manager"
-                ? "bg-emerald-100 text-emerald-950 border-emerald-300"
-                : role === "staff"
-                  ? "bg-sky-100 text-sky-950 border-sky-300"
-                  : "bg-amber-100 text-amber-950 border-amber-300"
-            }`}
-          >
-            <RoleIcon className="w-3.5 h-3.5" />
-            {roleLabel}
-          </span>
+          {/* Owner and manager panels show no role badge; staff still see which role they are in */}
+          {role === "staff" && (
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded border text-xs font-semibold bg-sky-100 text-sky-950 border-sky-300">
+              {roleLabel}
+            </span>
+          )}
 
-          <div className="flex items-center gap-3 pl-3 border-l border-stone-200">
+          <div className={`flex items-center gap-3 ${role === "staff" ? "pl-3 border-l border-stone-200" : ""}`}>
             <div className="text-right hidden md:block">
               <div className="text-xs font-bold text-stone-900">{session.name}</div>
             </div>

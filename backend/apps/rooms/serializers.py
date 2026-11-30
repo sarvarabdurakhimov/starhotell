@@ -30,7 +30,7 @@ class RoomSerializer(serializers.ModelSerializer):
         hotel_id = self.context['view'].kwargs.get('hotel_id')
         room_type = attrs.get('room_type')
         if room_type and str(room_type.hotel_id) != str(hotel_id):
-            raise serializers.ValidationError({'room_type': 'Room type does not belong to this hotel.'})
+            raise serializers.ValidationError({'room_type': 'Bu xona turi shu mehmonxonaga tegishli emas.'})
 
         new_status = attrs.get('status')
         if new_status == RoomStatus.AVAILABLE and self.instance:

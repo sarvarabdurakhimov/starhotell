@@ -15,15 +15,15 @@ def send_booking_confirmation_email(self, booking_id: int):
         from apps.common.money import som
         booking = Booking.objects.select_related('guest', 'hotel', 'room').get(pk=booking_id)
 
-        subject = f"Booking Confirmation - {booking.reference}"
+        subject = f"Bron tasdiqlandi - {booking.reference}"
         message = (
-            f"Dear {booking.guest.full_name},\n\n"
-            f"Thank you for your reservation at {booking.hotel.name}.\n"
-            f"Booking Reference: {booking.reference}\n"
-            f"Check-in: {booking.check_in}\n"
-            f"Check-out: {booking.check_out}\n"
-            f"Total: {som(booking.total_amount)}\n\n"
-            f"We look forward to welcoming you!"
+            f"Hurmatli {booking.guest.full_name},\n\n"
+            f"{booking.hotel.name} mehmonxonasini tanlaganingiz uchun rahmat.\n"
+            f"Bron raqami: {booking.reference}\n"
+            f"Kelish sanasi: {booking.check_in}\n"
+            f"Ketish sanasi: {booking.check_out}\n"
+            f"Jami: {som(booking.total_amount)}\n\n"
+            f"Sizni kutib qolamiz!"
         )
 
         recipient = booking.guest.email

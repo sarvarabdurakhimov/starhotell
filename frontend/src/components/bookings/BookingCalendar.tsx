@@ -8,7 +8,6 @@ import {
   IconCalendarMonth,
   IconChevronLeft,
   IconChevronRight,
-  IconCrown,
   IconDoorEnter,
   IconDoorExit,
   IconExternalLink,
@@ -344,13 +343,12 @@ export function BookingCalendar() {
                             setError(null);
                             setSelected(b);
                           }}
-                          title={`${b.guest_name}: ${b.check_in} → ${b.check_out}`}
+                          title={`${b.guest_name}: ${b.check_in} — ${b.check_out}`}
                           style={barStyle(b)}
                           className={`absolute top-1.5 bottom-1.5 rounded border px-2 text-[11px] font-semibold flex items-center gap-1 overflow-hidden whitespace-nowrap shadow-sm hover:brightness-110 transition ${BAR[b.status]} ${
                             selected?.id === b.id ? "ring-2 ring-stone-900 ring-offset-1" : ""
                           }`}
                         >
-                          {b.is_vip && <IconCrown className="w-3 h-3 shrink-0" />}
                           <span className="truncate">{b.guest_name}</span>
                         </button>
                       ))}
@@ -373,7 +371,7 @@ export function BookingCalendar() {
                   <h3 className="font-serif font-bold text-lg text-stone-900">{selected.guest_name}</h3>
                   {selected.is_vip && (
                     <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-bold">
-                      <IconCrown className="w-3 h-3" /> VIP
+                      VIP
                     </span>
                   )}
                 </div>
@@ -389,7 +387,7 @@ export function BookingCalendar() {
             <dl className="text-xs space-y-2">
               {[
                 ["Xona", rooms.find((r) => r.id === selected.room)?.room_number || "—"],
-                ["Muddat", `${selected.check_in} → ${selected.check_out} (${selected.nights} tun)`],
+                ["Muddat", `${selected.check_in} — ${selected.check_out} (${selected.nights} tun)`],
                 ["Kishilar", `${selected.num_adults} katta${selected.num_children ? `, ${selected.num_children} bola` : ""}`],
                 ["Summa", money(selected.total_amount)],
                 ["Bron", selected.reference],
@@ -422,7 +420,7 @@ export function BookingCalendar() {
                   onClick={() => stayAction.mutate({ id: selected.id, kind: "check-in" })}
                   className="px-3.5 py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded text-xs font-bold inline-flex items-center gap-1.5 disabled:opacity-50"
                 >
-                  <IconDoorEnter className="w-4 h-4" /> Check-in
+                  <IconDoorEnter className="w-4 h-4" /> Joylashtirish
                 </button>
               )}
               {frontDesk && selected.status === "checked_in" && (
@@ -431,7 +429,7 @@ export function BookingCalendar() {
                   onClick={() => stayAction.mutate({ id: selected.id, kind: "check-out" })}
                   className="px-3.5 py-2 bg-stone-900 hover:bg-stone-800 text-white rounded text-xs font-bold inline-flex items-center gap-1.5 disabled:opacity-50"
                 >
-                  <IconDoorExit className="w-4 h-4" /> Check-out
+                  <IconDoorExit className="w-4 h-4" /> Chiqarish
                 </button>
               )}
               {frontDesk && (selected.status === "confirmed" || selected.status === "pending") && (

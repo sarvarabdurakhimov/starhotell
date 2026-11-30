@@ -19,12 +19,12 @@ export function PageTransitionProvider({ children }: { children: React.ReactNode
     return () => clearTimeout(timeout);
   }, [pathname, children]);
 
+  // Once the page has faded in, the wrapper carries no transform: a transformed ancestor would
+  // make every "fixed" modal position itself inside the page (at its bottom) instead of the screen.
   return (
     <div
       className={`transition-all duration-500 ease-in-out ${
-        transitionStage === "fadeIn"
-          ? "opacity-100 translate-y-0"
-          : "opacity-0 translate-y-2"
+        transitionStage === "fadeIn" ? "opacity-100" : "opacity-0 translate-y-2"
       }`}
     >
       {displayChildren}

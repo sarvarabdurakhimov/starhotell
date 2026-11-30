@@ -4,7 +4,7 @@ import { PageTransitionProvider } from "@/components/PageTransitionProvider";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "StarHotel — Mehmonxona Boshqaruvi SaaS Tizimi",
+  title: "StarHotel — Mehmonxona boshqaruv tizimi",
   description: "O'zbekistondagi zamonaviy multi-tenant mehmonxona boshqaruv platformasi",
 };
 

@@ -7,7 +7,6 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   IconAlertTriangle,
   IconArrowLeft,
-  IconArrowRight,
   IconBed,
   IconBrush,
   IconCalendarEvent,
@@ -15,7 +14,6 @@ import {
   IconChecks,
   IconCircleCheck,
   IconClock,
-  IconCrown,
   IconDoorEnter,
   IconDoorExit,
   IconHistory,
@@ -291,7 +289,7 @@ export function RoomDetailPage() {
                 <span className="font-bold text-base text-stone-900">{cur.guest_name}</span>
                 {cur.is_vip && (
                   <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-bold">
-                    <IconCrown className="w-3 h-3" /> VIP
+                    VIP
                   </span>
                 )}
               </div>
@@ -332,7 +330,7 @@ export function RoomDetailPage() {
                 onClick={() => stayAction.mutate({ id: cur.id, kind: "check-out" })}
                 className="mt-4 w-full py-2 inline-flex items-center justify-center gap-1.5 text-xs font-bold bg-stone-900 hover:bg-stone-800 text-white rounded transition disabled:opacity-50"
               >
-                <IconDoorExit className="w-4 h-4" /> Check-out
+                <IconDoorExit className="w-4 h-4" /> Chiqarish
               </button>
               )}
             </>
@@ -352,7 +350,7 @@ export function RoomDetailPage() {
                 <span className="font-bold text-base text-stone-900">{next.guest_name}</span>
                 {next.is_vip && (
                   <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-bold">
-                    <IconCrown className="w-3 h-3" /> VIP
+                    VIP
                   </span>
                 )}
               </div>
@@ -385,7 +383,7 @@ export function RoomDetailPage() {
                   onClick={() => stayAction.mutate({ id: next.id, kind: "check-in" })}
                   className="mt-4 w-full py-2 inline-flex items-center justify-center gap-1.5 text-xs font-bold bg-emerald-700 hover:bg-emerald-800 text-white rounded transition disabled:opacity-50"
                 >
-                  <IconDoorEnter className="w-4 h-4" /> Check-in
+                  <IconDoorEnter className="w-4 h-4" /> Joylashtirish
                 </button>
               )}
             </>
@@ -399,7 +397,7 @@ export function RoomDetailPage() {
                   <li key={b.id} className="flex items-center justify-between text-xs">
                     <span className="font-semibold text-stone-900">{b.guest_name}</span>
                     <span className="font-mono text-[11px] text-stone-600 inline-flex items-center gap-1">
-                      {b.check_in} <IconArrowRight className="w-3 h-3" /> {b.check_out}
+                      {b.check_in} — {b.check_out}
                     </span>
                   </li>
                 ))}
@@ -530,7 +528,7 @@ export function RoomDetailPage() {
                     </td>
                     <td className="py-2.5 pr-3 font-mono text-[11px] text-stone-600">
                       <span className="inline-flex items-center gap-1">
-                        {b.check_in} <IconArrowRight className="w-3 h-3" /> {b.check_out}
+                        {b.check_in} — {b.check_out}
                       </span>
                     </td>
                     <td className="py-2.5 pr-3">{b.nights}</td>

@@ -7,7 +7,6 @@ import { apiClient } from "@/lib/api/client";
 import { apiError, asList } from "@/lib/api/helpers";
 import { clearSession, ROLE_BASE, setSession } from "@/lib/session";
 import {
-  IconArrowRight,
   IconBuilding,
   IconCheck,
   IconCircle,
@@ -220,7 +219,6 @@ export default function RegisterPage() {
               }`}
             >
               <div className="flex items-center gap-2">
-                <span className="text-base">👑</span>
                 <div>
                   <div className="font-bold text-xs">Boshliq</div>
                 </div>
@@ -237,7 +235,6 @@ export default function RegisterPage() {
               }`}
             >
               <div className="flex items-center gap-2">
-                <span className="text-base">🗝️</span>
                 <div>
                   <div className="font-bold text-xs">Meneger</div>
                 </div>
@@ -387,7 +384,7 @@ export default function RegisterPage() {
             "Yaratilmoqda..."
           ) : (
             <>
-              {"Ro'yxatdan o'tish"} <IconArrowRight className="w-4 h-4" />
+              {"Ro'yxatdan o'tish"}
             </>
           )}
         </button>

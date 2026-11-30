@@ -72,10 +72,10 @@ class ExpenseApproveView(APIView):
         try:
             expense = Expense.objects.get(id=expense_id, hotel_id=hotel_id)
         except Expense.DoesNotExist:
-            return Response({'detail': 'Expense not found.'}, status=status.HTTP_404_NOT_FOUND)
+            return Response({'detail': 'Xarajat topilmadi.'}, status=status.HTTP_404_NOT_FOUND)
 
         if expense.status == ExpenseStatus.REVERSED:
-            return Response({'detail': 'Reversed expenses cannot be approved.'}, status=status.HTTP_400_BAD_REQUEST)
+            return Response({'detail': "Bekor qilingan xarajatni tasdiqlab bo'lmaydi."}, status=status.HTTP_400_BAD_REQUEST)
 
         expense.status = ExpenseStatus.APPROVED
         expense.approved_by = request.user
@@ -93,15 +93,15 @@ class ExpenseReverseView(APIView):
     def post(self, request, hotel_id, expense_id):
         reason = request.data.get('reason', '').strip()
         if not reason:
-            return Response({'detail': 'An auditable reversal reason is required.'}, status=status.HTTP_400_BAD_REQUEST)
+            return Response({'detail': 'Bekor qilish sababini yozing.'}, status=status.HTTP_400_BAD_REQUEST)
 
         try:
             expense = Expense.objects.get(id=expense_id, hotel_id=hotel_id)
         except Expense.DoesNotExist:
-            return Response({'detail': 'Expense not found.'}, status=status.HTTP_404_NOT_FOUND)
+            return Response({'detail': 'Xarajat topilmadi.'}, status=status.HTTP_404_NOT_FOUND)
 
         if expense.status == ExpenseStatus.REVERSED:
-            return Response({'detail': 'Expense has already been reversed.'}, status=status.HTTP_400_BAD_REQUEST)
+            return Response({'detail': 'Bu xarajat allaqachon bekor qilingan.'}, status=status.HTTP_400_BAD_REQUEST)
 
         expense.status = ExpenseStatus.REVERSED
         expense.reversal_reason = reason

@@ -19,6 +19,6 @@ def custom_exception_handler(exc, context):
         exc_info=exc,
     )
     return Response(
-        {'detail': 'An unexpected error occurred. Please try again later.'},
+        {'detail': "Kutilmagan xatolik yuz berdi. Birozdan keyin qayta urinib ko'ring."},
         status=status.HTTP_500_INTERNAL_SERVER_ERROR,
     )

@@ -8,22 +8,22 @@ from apps.common.models import TimestampedModel
 
 
 class ExpenseCategory(models.TextChoices):
-    SALARIES = 'salaries', 'Staff Salaries & Wages'
-    UTILITIES = 'utilities', 'Utilities (Electricity, Water, Gas)'
-    MAINTENANCE = 'maintenance', 'Repairs & Maintenance'
-    SUPPLIES = 'supplies', 'Hotel & Guest Supplies'
-    MARKETING = 'marketing', 'Marketing & Advertising'
-    FOOD_BEVERAGE = 'food_beverage', 'Food & Beverage Procurement'
-    TAXES_LICENSES = 'taxes_licenses', 'Taxes, Permits & Licenses'
-    SOFTWARE = 'software', 'Software & Technology Services'
-    OTHER = 'other', 'Other Operating Expenses'
+    SALARIES = 'salaries', 'Xodimlar maoshi'
+    UTILITIES = 'utilities', 'Kommunal xizmatlar (elektr, suv, gaz)'
+    MAINTENANCE = 'maintenance', "Ta'mirlash va xizmat ko'rsatish"
+    SUPPLIES = 'supplies', 'Mehmonxona va mehmonlar uchun buyumlar'
+    MARKETING = 'marketing', 'Marketing va reklama'
+    FOOD_BEVERAGE = 'food_beverage', 'Oziq-ovqat va ichimlik xaridi'
+    TAXES_LICENSES = 'taxes_licenses', 'Soliqlar, ruxsatnomalar va litsenziyalar'
+    SOFTWARE = 'software', 'Dasturlar va texnik xizmatlar'
+    OTHER = 'other', 'Boshqa xarajatlar'
 
 
 class ExpenseStatus(models.TextChoices):
-    PENDING_APPROVAL = 'pending_approval', 'Pending Approval'
-    APPROVED = 'approved', 'Approved'
-    REJECTED = 'rejected', 'Rejected'
-    REVERSED = 'reversed', 'Reversed (Audited Reversal)'
+    PENDING_APPROVAL = 'pending_approval', 'Tasdiq kutilmoqda'
+    APPROVED = 'approved', 'Tasdiqlangan'
+    REJECTED = 'rejected', 'Rad etilgan'
+    REVERSED = 'reversed', 'Bekor qilingan (qaytarilgan)'
 
 
 class Expense(TimestampedModel):

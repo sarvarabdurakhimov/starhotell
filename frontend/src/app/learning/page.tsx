@@ -5,7 +5,6 @@ import Link from "next/link";
 import { somNumber } from "@/lib/api/helpers";
 import {
   IconAdjustments,
-  IconArrowRight,
   IconBed,
   IconBolt,
   IconBuilding,
@@ -70,19 +69,19 @@ export default function LearningLandingPage() {
       desc: "Bir xona — bir vaqtda bitta bron.",
       badge: "Himoya",
       uiPreview: {
-        title: "Double-booking himoyasi",
+        title: "Ikki marta bron qilishdan himoya",
         status: "Himoyalangan",
         item1: "Sanalar tekshiriladi",
         item2: "To'qnashuv bo'lsa rad etiladi",
       },
     },
     {
-      title: "3. Check-in",
+      title: "3. Joylashtirish",
       desc: "Bir tugmada joylashtirish.",
       badge: "Tezkor",
       uiPreview: {
         title: "Joylashtirildi",
-        status: "Checked In",
+        status: "Joylashgan",
         item1: "Xona band bo'ladi",
         item2: "Kelgan vaqt yoziladi",
       },
@@ -107,7 +106,7 @@ export default function LearningLandingPage() {
       desc: "1–25 xona",
       monthlyPrice: 600000,
       annualPrice: 500000,
-      features: ["25 tagacha xona", "Cheksiz bron", "Email yordam"],
+      features: ["25 tagacha xona", "Cheksiz bron", "Elektron pochta orqali yordam"],
       cta: "Boshlash",
       popular: false,
     },
@@ -121,11 +120,11 @@ export default function LearningLandingPage() {
       popular: true,
     },
     {
-      name: "Enterprise",
+      name: "Korporativ",
       desc: "Tarmoqlar, 150+ xona",
       monthlyPrice: 3750000,
       annualPrice: 3100000,
-      features: ["Cheksiz filiallar", "API integratsiya", "Ustuvor yordam"],
+      features: ["Cheksiz filiallar", "Boshqa tizimlar bilan bog'lash", "Ustuvor yordam"],
       cta: "Bog'lanish",
       popular: false,
     },
@@ -138,12 +137,12 @@ export default function LearningLandingPage() {
       a: "Yo'q. Har bir so'rov mehmonxona a'zoligi bo'yicha tekshiriladi.",
     },
     {
-      q: "Double-booking qanday oldi olinadi?",
+      q: "Bitta xonaning ikki marta bron qilinishi qanday oldi olinadi?",
       a: "Bron paytida xona bazada qulflanadi — parallel so'rov rad etiladi.",
     },
     {
       q: "Xodimga cheklangan rol bera olamanmi?",
-      a: "Ha. Sozlamalarda email va rolni tanlang.",
+      a: "Ha. Sozlamalarda elektron pochta va rolni tanlang.",
     },
     {
       q: "O'rganish qancha vaqt oladi?",
@@ -158,7 +157,7 @@ export default function LearningLandingPage() {
         isDark ? "bg-slate-950/80 border-slate-800" : "bg-white/80 border-slate-200"
       }`}>
         <div className="max-w-7xl mx-auto px-6 h-[72px] flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2.5 font-black text-xl tracking-tight">
+          <Link href="/" className="flex items-center gap-2.5 font-black text-xl tracking-tight hover:opacity-80 transition">
             <img
               src="/logo.png"
               alt="StarHotel Logo"
@@ -175,7 +174,7 @@ export default function LearningLandingPage() {
             <a href="#features" className="hover:text-blue-600 transition">Imkoniyatlar</a>
             <a href="#comparison" className="hover:text-blue-600 transition">Taqqoslash</a>
             <a href="#pricing" className="hover:text-blue-600 transition">Tariflar</a>
-            <a href="#faq" className="hover:text-blue-600 transition">FAQ</a>
+            <a href="#faq" className="hover:text-blue-600 transition">Savollar</a>
           </nav>
 
           {/* Action buttons + Theme Toggle */}
@@ -242,7 +241,7 @@ export default function LearningLandingPage() {
                   href="/register"
                   className="inline-flex items-center gap-2 px-7 py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-xl shadow-blue-600/30 transition transform hover:-translate-y-0.5"
                 >
-                  Boshlash <IconArrowRight className="w-4 h-4" />
+                  Boshlash
                 </Link>
 
                 <a
@@ -278,7 +277,7 @@ export default function LearningLandingPage() {
               }`}>
                 <img
                   src="/hero-hotel.png"
-                  alt="StarHotel — Premium Hotel Management Platform"
+                  alt="StarHotel — mehmonxona boshqaruv tizimi"
                   className="w-80 h-80 object-cover"
                 />
               </div>
@@ -429,7 +428,7 @@ export default function LearningLandingPage() {
               <IconBolt className="w-10 h-10 text-amber-500 mb-5" />
               <h3 className="text-xl font-bold">Fon vazifalari</h3>
               <p className={`mt-2 text-sm leading-relaxed ${isDark ? "text-slate-400" : "text-slate-600"}`}>
-                Email va SMS fonda yuboriladi.
+                Elektron xat va SMS fonda yuboriladi.
               </p>
             </div>
 
@@ -479,7 +478,7 @@ export default function LearningLandingPage() {
             </thead>
             <tbody className="divide-y divide-slate-700/20">
               <tr>
-                <td className="py-4 px-6 font-semibold">Double-bookingdan himoya</td>
+                <td className="py-4 px-6 font-semibold">Ikki marta bron qilishdan himoya</td>
                 <td className="py-4 px-6 text-rose-500 flex items-center gap-1.5"><IconCircleX className="w-4 h-4" /> Xato ko'p</td>
                 <td className="py-4 px-6 text-emerald-500 font-bold bg-blue-500/5"><IconCircleCheck className="w-4 h-4 inline mr-1" /> Qulf bilan</td>
               </tr>
@@ -491,7 +490,7 @@ export default function LearningLandingPage() {
               <tr>
                 <td className="py-4 px-6 font-semibold">Kirish xavfsizligi</td>
                 <td className="py-4 px-6 text-slate-500">Zaif</td>
-                <td className="py-4 px-6 text-blue-600 font-bold bg-blue-500/5"><IconCircleCheck className="w-4 h-4 inline mr-1" /> HttpOnly Cookies + CSRF</td>
+                <td className="py-4 px-6 text-blue-600 font-bold bg-blue-500/5"><IconCircleCheck className="w-4 h-4 inline mr-1" /> Himoyalangan sessiya</td>
               </tr>
               <tr>
                 <td className="py-4 px-6 font-semibold">Tozalash</td>

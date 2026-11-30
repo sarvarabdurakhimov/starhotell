@@ -124,7 +124,7 @@ class ManagerOperationsDashboardView(APIView):
                 'id': 'alert-cleaning',
                 'type': 'warning',
                 'title': f"{dirty_tasks} ta xonada tozalash talab etiladi",
-                'message': "Housekeeping xodimlariga zudlik bilan topshiriqlarni biriktiring.",
+                'message': "Tozalovchilarga zudlik bilan topshiriqlarni biriktiring.",
                 'link': f"/hotels/{hotel_id}/housekeeping"
             })
 
@@ -142,7 +142,7 @@ class ManagerOperationsDashboardView(APIView):
                 'id': 'alert-payments',
                 'type': 'warning',
                 'title': f"${pending_balance:,.2f} to'lov kutilmoqda",
-                'message': "Front Deskda ro'yxatdan o'tayotgan mehmonlar to'lovlarini tekshiring.",
+                'message': "Qabulxonada ro'yxatdan o'tayotgan mehmonlar to'lovlarini tekshiring.",
                 'link': f"/hotels/{hotel_id}/bookings"
             })
 

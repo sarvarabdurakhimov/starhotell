@@ -63,7 +63,7 @@ class RegisterView(generics.CreateAPIView):
         user = serializer.save()
         logger.info('New user registered: %s', user.email)
         return Response(
-            {'detail': 'Account created successfully. Please verify your email.'},
+            {'detail': "Akkaunt yaratildi."},
             status=status.HTTP_201_CREATED,
         )
 
@@ -118,7 +118,7 @@ class LogoutView(APIView):
             except TokenError:
                 pass  # Token already invalid — still clear cookies
 
-        response = Response({'detail': 'Logged out successfully.'})
+        response = Response({'detail': 'Tizimdan chiqdingiz.'})
         response.delete_cookie(jwt_settings.get('AUTH_COOKIE', 'hms_access'))
         response.delete_cookie(refresh_cookie)
         return response
@@ -134,12 +134,12 @@ class TokenRefreshView(APIView):
         raw_refresh = request.COOKIES.get(refresh_cookie) or request.data.get('refresh')
 
         if not raw_refresh:
-            return Response({'detail': 'Refresh token not found.'}, status=status.HTTP_401_UNAUTHORIZED)
+            return Response({'detail': 'Sessiya topilmadi. Qaytadan kiring.'}, status=status.HTTP_401_UNAUTHORIZED)
 
         try:
             refresh = RefreshToken(raw_refresh)
             response = Response({
-                'detail': 'Token refreshed.',
+                'detail': 'Sessiya yangilandi.',
                 'access': str(refresh.access_token),
             })
             _set_auth_cookies(response, refresh)
@@ -176,4 +176,4 @@ class ChangePasswordView(APIView):
         request.user.set_password(serializer.validated_data['new_password'])
         request.user.save(update_fields=['password'])
         logger.info('Password changed for user: %s', request.user.email)
-        return Response({'detail': 'Password updated successfully.'})
+        return Response({'detail': "Parol o'zgartirildi."})

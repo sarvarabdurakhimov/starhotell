@@ -7,7 +7,6 @@ import Link from "next/link";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   IconAlertTriangle,
-  IconArrowRight,
   IconCircleCheck,
   IconEye,
   IconPhone,
@@ -68,7 +67,6 @@ export function ManagerOperationsDashboard({ hotelId, hotel }: Props) {
       <>
         <div className="text-[10px] uppercase font-bold text-stone-500 tracking-wider flex items-center justify-between">
           {label}
-          {href && <IconArrowRight className="w-3 h-3 text-stone-300 group-hover:text-stone-700 transition" />}
         </div>
         <div className={`mt-1.5 text-2xl font-bold font-serif ${tone}`}>{value}</div>
         {sub !== undefined && <div className="text-[10px] text-stone-500">{sub}</div>}
@@ -234,7 +232,7 @@ export function ManagerOperationsDashboard({ hotelId, hotel }: Props) {
                           <div className="text-[10px] text-stone-500">{b.room_type}</div>
                         </td>
                         <td className="py-3 px-3 text-[11px] text-stone-600">
-                          {b.check_in} &rarr; {b.check_out}
+                          {b.check_in} — {b.check_out}
                         </td>
                         <td className="py-3 px-3 font-mono font-semibold text-stone-900">
                           {money(b.total_amount)}
@@ -248,7 +246,7 @@ export function ManagerOperationsDashboard({ hotelId, hotel }: Props) {
                               onClick={() => stayAction.mutate({ id: b.id, kind: sec.kind })}
                               className="px-3 py-1 inline-flex items-center gap-1 bg-stone-900 hover:bg-stone-800 text-white font-bold rounded text-xs transition shadow-sm disabled:opacity-40"
                             >
-                              {sec.kind === "check-in" ? "Check-In" : "Check-Out"} <IconArrowRight className="w-3.5 h-3.5" />
+                              {sec.kind === "check-in" ? "Joylashtirish" : "Chiqarish"}
                             </button>
                           )}
                         </td>

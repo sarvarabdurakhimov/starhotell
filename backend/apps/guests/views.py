@@ -80,7 +80,7 @@ class GuestHistoryView(APIView):
         from apps.bookings.serializers import BookingSerializer
         guest = with_history(Guest.objects.filter(hotel_id=hotel_id, pk=pk)).first()
         if not guest:
-            raise NotFound('Guest not found.')
+            raise NotFound('Mehmon topilmadi.')
         bookings = (
             Booking.objects.filter(hotel_id=hotel_id, guest=guest)
             .select_related('room__room_type', 'guest', 'review').prefetch_related('payments')
@@ -103,7 +103,7 @@ class GuestBlacklistView(APIView):
     def post(self, request, hotel_id, pk):
         guest = Guest.objects.filter(hotel_id=hotel_id, pk=pk).first()
         if not guest:
-            raise NotFound('Guest not found.')
+            raise NotFound('Mehmon topilmadi.')
         on = bool(request.data.get('blacklisted'))
         guest.is_blacklisted = on
         guest.blacklist_reason = (request.data.get('reason') or '').strip()[:500] if on else ''

@@ -25,8 +25,8 @@ class Command(BaseCommand):
         admin, _ = User.objects.get_or_create(
             email='admin@hms.com',
             defaults={
-                'first_name': 'System',
-                'last_name': 'Admin',
+                'first_name': 'Tizim',
+                'last_name': 'Administrator',
                 'is_staff': True,
                 'is_superuser': True,
                 'is_email_verified': True,
@@ -62,14 +62,14 @@ class Command(BaseCommand):
         hotel, created = Hotel.objects.get_or_create(
             slug='silk-road-palace',
             defaults={
-                'name': 'Silk Road Palace Samarkand',
+                'name': "Ipak Yo'li Saroyi, Samarqand",
                 'phone': '+998661234567',
                 'email': 'info@silkroadpalace.uz',
-                'city': 'Samarkand',
-                'country': 'Uzbekistan',
+                'city': 'Samarqand',
+                'country': "O'zbekiston",
                 'timezone': 'Asia/Tashkent',
                 'star_rating': 5,
-                'address_line1': 'Registan Avenue 12',
+                'address_line1': "Registon ko'chasi, 12",
                 'is_active': True,
             }
         )
@@ -86,23 +86,23 @@ class Command(BaseCommand):
         # 5. Room Types
         deluxe, _ = RoomType.objects.get_or_create(
             hotel=hotel,
-            name='Deluxe King Suite',
+            name='Lyuks, katta karavotli',
             defaults={
                 'base_price': Decimal('2250000.00'),
                 'max_occupancy': 2,
-                'description': 'Spacious king suite with panoramic views of ancient minarets.',
-                'amenities': ['King Bed', 'Balcony', 'Minibar', 'High-speed WiFi', 'Espresso Machine'],
+                'description': "Qadimiy minoralar ko'rinib turadigan keng xona.",
+                'amenities': ['Katta karavot', 'Balkon', 'Minibar', 'Tezkor internet', 'Qahva mashinasi'],
             }
         )
 
         standard, _ = RoomType.objects.get_or_create(
             hotel=hotel,
-            name='Standard Twin Room',
+            name='Standart, ikki kishilik',
             defaults={
                 'base_price': Decimal('1200000.00'),
                 'max_occupancy': 2,
-                'description': 'Comfortable twin room suitable for business travelers.',
-                'amenities': ['Twin Beds', 'Work Desk', 'Ensuite Bathroom', 'High-speed WiFi'],
+                'description': 'Ish safaridagilar uchun qulay ikki karavotli xona.',
+                'amenities': ['Ikkita karavot', 'Ish stoli', 'Xona ichida hammom', 'Tezkor internet'],
             }
         )
 
@@ -146,7 +146,7 @@ class Command(BaseCommand):
                 'first_name': 'Sarah',
                 'last_name': 'Connor',
                 'phone': '+447911123456',
-                'nationality': 'United Kingdom',
+                'nationality': 'Buyuk Britaniya',
                 'id_type': 'passport',
                 'id_number': 'GB554433221',
             }

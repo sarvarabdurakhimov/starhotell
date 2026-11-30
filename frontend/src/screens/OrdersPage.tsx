@@ -223,10 +223,10 @@ export default function OrdersPage() {
                     </span>
                   </div>
                   <div className="mt-3 text-sm font-semibold text-stone-800">
-                    {r.kind === "cleaning" ? "🧹" : "🔧"} {r.kind_display}
+                    {r.kind_display}
                   </div>
                   {r.text && (
-                    <div className="mt-2 p-2 rounded bg-amber-50 border border-amber-200 text-[11px] text-amber-950">💬 {r.text}</div>
+                    <div className="mt-2 p-2 rounded bg-amber-50 border border-amber-200 text-[11px] text-amber-950">{r.text}</div>
                   )}
                   {canHandle && (r.status === "new" || r.status === "accepted") && (
                     <div className="mt-3 flex flex-wrap gap-2">
@@ -294,7 +294,7 @@ export default function OrdersPage() {
                   ))}
                 </ul>
                 {o.note && (
-                  <div className="mt-2 p-2 rounded bg-amber-50 border border-amber-200 text-[11px] text-amber-950">💬 {o.note}</div>
+                  <div className="mt-2 p-2 rounded bg-amber-50 border border-amber-200 text-[11px] text-amber-950">{o.note}</div>
                 )}
                 <div className="mt-3 pt-3 border-t border-stone-100 flex items-center justify-between text-sm">
                   <span className="font-bold">{money(o.total)}</span>

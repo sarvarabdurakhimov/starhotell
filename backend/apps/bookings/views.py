@@ -73,7 +73,7 @@ class BookingCheckInView(APIView):
         try:
             booking = Booking.objects.get(pk=pk, hotel_id=hotel_id)
         except Booking.DoesNotExist:
-            raise NotFound('Booking not found.')
+            raise NotFound('Bron topilmadi.')
         updated = services.transition_booking(booking, BookingStatus.CHECKED_IN, request.user)
         if updated.telegram_chat_id:
             from apps.room_service.services import welcome_guest
@@ -89,7 +89,7 @@ class BookingCheckOutView(APIView):
         try:
             booking = Booking.objects.get(pk=pk, hotel_id=hotel_id)
         except Booking.DoesNotExist:
-            raise NotFound('Booking not found.')
+            raise NotFound('Bron topilmadi.')
         updated = services.transition_booking(booking, BookingStatus.CHECKED_OUT, request.user)
         if updated.telegram_chat_id:
             from apps.telegram_bot.services import ask_review
@@ -105,7 +105,7 @@ class BookingRefundView(APIView):
         from apps.payments.refunds import record_refund
         booking = Booking.objects.select_related('telegram_chat__bot__hotel').filter(pk=pk, hotel_id=hotel_id).first()
         if not booking:
-            raise NotFound('Booking not found.')
+            raise NotFound('Bron topilmadi.')
         note = (request.data.get('note') or '').strip()[:300]
         amount = record_refund(booking, request.data.get('amount'), note, request.user)
         if booking.telegram_chat_id:
@@ -151,11 +151,11 @@ class BookingCancelView(APIView):
         try:
             booking = Booking.objects.get(pk=pk, hotel_id=hotel_id)
         except Booking.DoesNotExist:
-            raise NotFound('Booking not found.')
+            raise NotFound('Bron topilmadi.')
         reason = (request.data.get('reason') or '').strip()[:500]
         guest_asked = booking.cancel_requested_at is not None
         if guest_asked and not reason:
-            reason = 'Cancelled by guest in Telegram.'
+            reason = "Mehmon Telegram'da bekor qildi."
         booking.cancellation_reason = reason
         booking.cancel_requested_at = None
         booking.save(update_fields=['cancellation_reason', 'cancel_requested_at'])
@@ -178,7 +178,7 @@ class BookingKeepView(APIView):
     def post(self, request, hotel_id, pk):
         booking = Booking.objects.select_related('telegram_chat__bot').filter(pk=pk, hotel_id=hotel_id).first()
         if not booking:
-            raise NotFound('Booking not found.')
+            raise NotFound('Bron topilmadi.')
         if booking.cancel_requested_at is None:
             raise ValidationError({'detail': "Bu bron uchun bekor qilish so'rovi yo'q."})
         booking.cancel_requested_at = None
@@ -284,7 +284,7 @@ class BookingApproveView(APIView):
             pk=pk, hotel_id=hotel_id
         ).first()
         if not booking:
-            raise NotFound('Booking not found.')
+            raise NotFound('Bron topilmadi.')
         note = approve(booking, request.user)
         booking.refresh_from_db()
         return Response({**BookingSerializer(booking).data, 'note': note})
@@ -298,7 +298,7 @@ class BookingRejectView(APIView):
         from apps.telegram_bot.services import reject
         booking = Booking.objects.select_related('telegram_chat__bot').filter(pk=pk, hotel_id=hotel_id).first()
         if not booking:
-            raise NotFound('Booking not found.')
+            raise NotFound('Bron topilmadi.')
         reject(booking, request.user, (request.data.get('reason') or '').strip()[:500])
         booking.refresh_from_db()
         return Response(BookingSerializer(booking).data)

@@ -254,7 +254,7 @@ def approve(booking: Booking, user) -> str:
 def reject(booking: Booking, user, reason: str = ''):
     if booking.status != BookingStatus.PENDING:
         raise ValidationError({'detail': "Bu so'rovni rad etib bo'lmaydi."})
-    booking.cancellation_reason = reason or 'Rejected by manager.'
+    booking.cancellation_reason = reason or 'Menejer rad etdi.'
     booking.save(update_fields=['cancellation_reason', 'updated_at'])
     transition_booking(booking, BookingStatus.CANCELLED, user, f'Rejected: {reason}'.strip())
     lang = booking.telegram_chat.language if booking.telegram_chat else 'uz'
@@ -341,9 +341,9 @@ def save_review_comment(chat: TelegramChat, booking_id: int, text: str):
 
 def withdraw_request(booking: Booking):
     """The guest withdrew a booking request the manager has not answered yet: nothing to decide, cancel now."""
-    booking.cancellation_reason = 'Cancelled by guest in Telegram.'
+    booking.cancellation_reason = "Mehmon Telegram'da bekor qildi."
     booking.save(update_fields=['cancellation_reason', 'updated_at'])
-    transition_booking(booking, BookingStatus.CANCELLED, None, 'Request withdrawn by guest in Telegram.')
+    transition_booking(booking, BookingStatus.CANCELLED, None, "Mehmon Telegram'da so'rovni qaytarib oldi.")
     notify_managers(booking.telegram_chat.bot, f"❌ {booking.reference}: mijoz so'rovni bekor qildi.")
 
 
@@ -390,12 +390,12 @@ def expire_stale(hotel_id=None) -> int:
         qs = qs.filter(hotel_id=hotel_id)
     count = 0
     for pk in list(qs.filter(payment_due_at__lt=now).values_list('pk', flat=True)):
-        b = _expire_one(pk, 'Payment time expired.', 'Payment time expired.')
+        b = _expire_one(pk, "To'lov muddati o'tdi.", "To'lov muddati o'tdi.")
         if b:
             notify_guest(b, 'expired')
             count += 1
     for pk in list(qs.filter(approved_at__isnull=True, check_in__lt=timezone.localdate()).values_list('pk', flat=True)):
-        if _expire_one(pk, 'Not answered before arrival date.', 'Request expired.'):
+        if _expire_one(pk, "Kelish sanasigacha javob berilmadi.", "So'rov muddati o'tdi."):
             count += 1
     return count
 
@@ -502,7 +502,7 @@ def handle_successful_payment(bot: BotConfig, chat: TelegramChat, sp: dict):
         processed_at=timezone.now(),
     )
     if booking.status == BookingStatus.PENDING:
-        transition_booking(booking, BookingStatus.CONFIRMED, None, 'Paid via Telegram.')
+        transition_booking(booking, BookingStatus.CONFIRMED, None, "Telegram orqali to'landi.")
         send(bot, chat.chat_id, t(
             chat.language, 'paid', reference=booking.reference,
             check_in=fmt_date(booking.check_in), check_out=fmt_date(booking.check_out),

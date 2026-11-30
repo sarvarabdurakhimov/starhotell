@@ -8,7 +8,7 @@ from .serializers import HousekeepingTaskSerializer
 def _check_room_in_hotel(serializer, hotel_id):
     room = serializer.validated_data.get('room')
     if room and str(room.hotel_id) != str(hotel_id):
-        raise ValidationError({'room': 'Room does not belong to this hotel.'})
+        raise ValidationError({'room': 'Bu xona shu mehmonxonaga tegishli emas.'})
     worker = serializer.validated_data.get('assigned_to')
     if worker:
         from apps.memberships.models import HotelMembership

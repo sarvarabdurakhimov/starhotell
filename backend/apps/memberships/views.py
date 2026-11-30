@@ -71,13 +71,13 @@ class InviteMemberView(APIView):
 
         if role == 'owner':
             return Response(
-                {'detail': 'Ownership cannot be assigned via invitation. Ownership transfer requires explicit superuser/board action.'},
+                {'detail': "Boshliq rolini taklif orqali berib bo'lmaydi."},
                 status=status.HTTP_403_FORBIDDEN,
             )
 
         if role == 'manager' and not is_owner:
             return Response(
-                {'detail': 'Only the Hotel Owner can appoint or invite a Manager.'},
+                {'detail': "Menejerni faqat boshliq tayinlay oladi."},
                 status=status.HTTP_403_FORBIDDEN,
             )
 
@@ -130,7 +130,7 @@ class InviteMemberView(APIView):
         if not created:
             if membership.is_active:
                 return Response(
-                    {'detail': 'User is already a member of this hotel.'},
+                    {'detail': 'Bu foydalanuvchi allaqachon shu mehmonxonada ishlaydi.'},
                     status=status.HTTP_409_CONFLICT,
                 )
             membership.is_active = True
@@ -165,7 +165,7 @@ class UpdateMemberRoleView(APIView):
     def patch(self, request, hotel_id, membership_id):
         new_role = request.data.get('role')
         if not new_role:
-            return Response({'detail': 'role field is required.'}, status=status.HTTP_400_BAD_REQUEST)
+            return Response({'detail': 'Rolni tanlang.'}, status=status.HTTP_400_BAD_REQUEST)
         if new_role not in HotelRole.values:
             return Response({'role': ["Noto'g'ri rol."]}, status=status.HTTP_400_BAD_REQUEST)
 
@@ -178,27 +178,27 @@ class UpdateMemberRoleView(APIView):
 
         if new_role == 'owner':
             return Response(
-                {'detail': 'Cannot promote to Owner. Owner role is protected.'},
+                {'detail': "Boshliq rolini berib bo'lmaydi."},
                 status=status.HTTP_403_FORBIDDEN
             )
 
         if new_role == 'manager' and not is_owner:
             return Response(
-                {'detail': 'Only the Hotel Owner can promote or appoint a Manager.'},
+                {'detail': "Menejerni faqat boshliq tayinlay oladi."},
                 status=status.HTTP_403_FORBIDDEN
             )
 
         try:
             membership = HotelMembership.objects.get(id=membership_id, hotel_id=hotel_id, is_active=True)
         except HotelMembership.DoesNotExist:
-            return Response({'detail': 'Membership not found.'}, status=status.HTTP_404_NOT_FOUND)
+            return Response({'detail': 'Xodim topilmadi.'}, status=status.HTTP_404_NOT_FOUND)
 
         if membership.role == 'owner':
-            return Response({'detail': 'Owner membership cannot be modified.'}, status=status.HTTP_403_FORBIDDEN)
+            return Response({'detail': "Boshliqning rolini o'zgartirib bo'lmaydi."}, status=status.HTTP_403_FORBIDDEN)
 
         # Managers cannot edit other managers' roles
         if membership.role == 'manager' and not is_owner:
-            return Response({'detail': 'Only Owner can change Manager roles.'}, status=status.HTTP_403_FORBIDDEN)
+            return Response({'detail': "Menejer rolini faqat boshliq o'zgartira oladi."}, status=status.HTTP_403_FORBIDDEN)
 
         membership.role = new_role
         membership.save(update_fields=['role', 'updated_at'])
@@ -218,18 +218,18 @@ class RevokeMembershipView(APIView):
                 is_active=True,
             )
         except HotelMembership.DoesNotExist:
-            return Response({'detail': 'Membership not found.'}, status=status.HTTP_404_NOT_FOUND)
+            return Response({'detail': 'Xodim topilmadi.'}, status=status.HTTP_404_NOT_FOUND)
 
         # Prevent revoking your own membership
         if membership.user == request.user:
             return Response(
-                {'detail': 'You cannot revoke your own membership.'},
+                {'detail': "O'zingizni xodimlar ro'yxatidan o'chira olmaysiz."},
                 status=status.HTTP_400_BAD_REQUEST,
             )
 
         # Owner cannot be revoked
         if membership.role == 'owner':
-            return Response({'detail': 'Owner membership cannot be revoked.'}, status=status.HTTP_403_FORBIDDEN)
+            return Response({'detail': "Boshliqni xodimlar ro'yxatidan o'chirib bo'lmaydi."}, status=status.HTTP_403_FORBIDDEN)
 
         # Only Owner can remove a Manager
         is_owner = HotelMembership.objects.filter(
@@ -240,7 +240,7 @@ class RevokeMembershipView(APIView):
         ).exists()
 
         if membership.role == 'manager' and not is_owner:
-            return Response({'detail': 'Only the Hotel Owner can remove a Manager.'}, status=status.HTTP_403_FORBIDDEN)
+            return Response({'detail': "Menejerni faqat boshliq o'chira oladi."}, status=status.HTTP_403_FORBIDDEN)
 
         membership.is_active = False
         membership.save(update_fields=['is_active'])

@@ -49,7 +49,6 @@ export function DashboardSidebar() {
         ]
       : [
           { label: "Boshqaruv", href: base, icon: IconLayoutDashboard },
-          { label: "Xodimlar", href: `${base}/settings`, icon: IconUsers },
           { label: "Kalendar", href: `${base}/calendar`, icon: IconCalendarMonth },
           { label: "Xonalar", href: `${base}/rooms`, icon: IconBed },
           { label: "Bronlar", href: `${base}/bookings`, icon: IconCalendarCheck },

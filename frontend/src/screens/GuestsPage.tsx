@@ -198,7 +198,7 @@ export default function GuestsPage() {
                 <td className="py-3 px-4 font-mono text-stone-600">{g.phone || "—"}</td>
                 <td className="py-3 px-4 text-center font-mono">
                   <span className="font-bold text-stone-900">{g.stays || 0}</span>
-                  {(g.cancellations || 0) > 0 && <span className="text-rose-600" title="Bekor qilingan / kelmagan"> · {g.cancellations}✕</span>}
+                  {(g.cancellations || 0) > 0 && <span className="text-rose-600" title="Bekor qilingan / kelmagan"> · {g.cancellations} bekor</span>}
                 </td>
                 <td className="py-3 px-4 text-right font-mono font-bold text-stone-900">{money(g.total_paid)}</td>
                 <td className="py-3 px-4 font-mono text-stone-600">{g.last_visit || "—"}</td>
@@ -239,7 +239,7 @@ export default function GuestsPage() {
                 {input("first_name", "Ism *", { required: true })}
                 {input("last_name", "Familiya *", { required: true })}
               </div>
-              {input("email", "Email", { type: "email" })}
+              {input("email", "Elektron pochta", { type: "email" })}
               <div className="grid grid-cols-2 gap-3">
                 {input("phone", "Telefon")}
                 {input("id_number", "Pasport")}

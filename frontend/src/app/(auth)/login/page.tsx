@@ -36,7 +36,7 @@ export default function LoginPage() {
       if (!status) return fail("Server bilan aloqa yo'q.");
       if (status === 429) return fail("Juda ko'p urinish. Bir daqiqadan keyin qayta urinib ko'ring.");
       if (status >= 500) return fail("Serverda xatolik. Keyinroq urinib ko'ring.");
-      return fail("Email yoki parol noto'g'ri.");
+      return fail("Elektron pochta yoki parol noto'g'ri.");
     }
 
     // Rol backend'dagi a'zolikdan olinadi
@@ -84,7 +84,7 @@ export default function LoginPage() {
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label className="block text-xs font-semibold text-stone-700 mb-1">Email</label>
+          <label className="block text-xs font-semibold text-stone-700 mb-1">Elektron pochta</label>
           <input
             type="email"
             required

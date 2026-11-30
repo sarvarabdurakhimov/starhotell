@@ -7,11 +7,11 @@ from apps.common.models import TimestampedModel
 
 
 class PaymentStatus(models.TextChoices):
-    PENDING = 'pending', 'Pending'
-    SUCCEEDED = 'succeeded', 'Succeeded'
-    FAILED = 'failed', 'Failed'
-    REFUNDED = 'refunded', 'Refunded'
-    PARTIALLY_REFUNDED = 'partially_refunded', 'Partially Refunded'
+    PENDING = 'pending', 'Kutilmoqda'
+    SUCCEEDED = 'succeeded', "To'langan"
+    FAILED = 'failed', "Muvaffaqiyatsiz"
+    REFUNDED = 'refunded', 'Qaytarilgan'
+    PARTIALLY_REFUNDED = 'partially_refunded', 'Qisman qaytarilgan'
 
 
 class Payment(TimestampedModel):

@@ -133,7 +133,10 @@ AUTH_PASSWORD_VALIDATORS = [
 # ---------------------------------------------------------------------------
 # Internationalization
 # ---------------------------------------------------------------------------
-LANGUAGE_CODE = 'en-us'
+# Everything the API says to users is in Uzbek. Django ships an Uzbek catalog; DRF, SimpleJWT and
+# the password validators do not, so locale/build_uz.py supplies those messages.
+LANGUAGE_CODE = 'uz'
+LOCALE_PATHS = [BASE_DIR / 'locale']
 TIME_ZONE = 'UTC'
 USE_I18N = True
 USE_TZ = True

@@ -165,7 +165,7 @@ function RoomTypeCard({ rt, canManage }: { rt: RoomType; canManage: boolean }) {
         <div className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4" onClick={() => setPreview(null)}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={preview} alt={rt.name} className="max-w-full max-h-full rounded shadow-2xl" />
-          <button className="absolute top-4 right-4 text-white" title="Yopish" aria-label="Yopish">
+          <button className="absolute top-4 right-4 text-white hover:text-stone-300 transition" title="Yopish" aria-label="Yopish">
             <IconX className="w-6 h-6" />
           </button>
         </div>

@@ -102,7 +102,7 @@ export function NewBookingModal({ prefill, onClose }: { prefill?: NewBookingPref
               <option value="">+ Yangi mehmon</option>
               {guests.map((g) => (
                 <option key={g.id} value={g.id}>
-                  {g.is_blacklisted ? "⛔ " : ""}
+                  {g.is_blacklisted ? "(qora ro'yxat) " : ""}
                   {g.full_name}
                   {g.phone ? ` — ${g.phone}` : ""}
                 </option>
@@ -112,7 +112,7 @@ export function NewBookingModal({ prefill, onClose }: { prefill?: NewBookingPref
               const picked = guests.find((g) => String(g.id) === String(form.guest_id));
               return picked?.is_blacklisted ? (
                 <div className="mt-1.5 p-2 rounded bg-stone-900 text-white text-[11px]">
-                  ⛔ Bu mijoz qora ro&apos;yxatda{picked.blacklist_reason ? `: ${picked.blacklist_reason}` : ""}.
+                  Bu mijoz qora ro&apos;yxatda{picked.blacklist_reason ? `: ${picked.blacklist_reason}` : ""}.
                 </div>
               ) : null;
             })()}

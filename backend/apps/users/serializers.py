@@ -17,7 +17,7 @@ class UserRegistrationSerializer(serializers.ModelSerializer):
 
     def validate(self, attrs):
         if attrs['password'] != attrs.pop('password_confirm'):
-            raise serializers.ValidationError({'password_confirm': 'Passwords do not match.'})
+            raise serializers.ValidationError({'password_confirm': 'Parollar bir xil emas.'})
         return attrs
 
     def create(self, validated_data):
@@ -35,9 +35,9 @@ class LoginSerializer(serializers.Serializer):
             password=attrs['password'],
         )
         if not user:
-            raise AuthenticationFailed('Invalid email or password.')
+            raise AuthenticationFailed("Elektron pochta yoki parol noto'g'ri.")
         if not user.is_active:
-            raise AuthenticationFailed('This account has been deactivated.')
+            raise AuthenticationFailed("Bu akkaunt o'chirilgan.")
         attrs['user'] = user
         return attrs
 
@@ -61,5 +61,5 @@ class ChangePasswordSerializer(serializers.Serializer):
     def validate_current_password(self, value):
         user = self.context['request'].user
         if not user.check_password(value):
-            raise serializers.ValidationError('Current password is incorrect.')
+            raise serializers.ValidationError("Hozirgi parol noto'g'ri.")
         return value

@@ -72,16 +72,16 @@ def create_booking(
     try:
         room = Room.objects.select_for_update().get(pk=room_id, hotel_id=hotel_id)
     except Room.DoesNotExist:
-        raise ValidationError({'room': 'Room not found in this hotel.'})
+        raise ValidationError({'room': 'Bu mehmonxonada bunday xona topilmadi.'})
 
     if not check_room_availability(room_id, check_in, check_out):
-        raise ValidationError({'detail': 'Room is not available for the selected dates.'})
+        raise ValidationError({'detail': "Tanlangan sanalarda bu xona band."})
 
     from apps.guests.models import Guest
     try:
         guest = Guest.objects.get(pk=guest_id, hotel_id=hotel_id)
     except Guest.DoesNotExist:
-        raise ValidationError({'guest': 'Guest not found in this hotel.'})
+        raise ValidationError({'guest': 'Bu mehmonxonada bunday mehmon topilmadi.'})
 
     nights = (check_out - check_in).days
     rate = room.room_type.base_price
@@ -112,7 +112,7 @@ def create_booking(
         changed_by=created_by,
         old_status='',
         new_status=status,
-        notes='Booking request from Telegram.' if source == 'telegram' else 'Booking created.',
+        notes="Telegram'dan bron so'rovi." if source == 'telegram' else 'Bron yaratildi.',
     )
 
     logger.info('Booking %s created for room %s hotel %s', booking.reference, room_id, hotel_id)

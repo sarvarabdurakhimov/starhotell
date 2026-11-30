@@ -3,6 +3,7 @@ import csv
 from datetime import date, datetime, timedelta
 from decimal import Decimal
 
+from apps.common.money import som
 from apps.payments.refunds import PAID_STATUSES
 from django.db.models import Sum, Count, Q
 from django.http import HttpResponse
@@ -167,21 +168,21 @@ class OwnerExecutiveDashboardView(APIView):
         if outstanding_balance > Decimal('5000.00'):
             alerts.append({
                 'type': 'warning',
-                'title': 'High Outstanding Balances',
-                'message': f'Outstanding balance for active guests is {outstanding_balance:,.2f}. Review front desk payment collections.'
+                'title': "To'lanmagan qarz ko'p",
+                'message': f"Hozirgi mehmonlarning to'lanmagan qarzi: {som(outstanding_balance)}. Qabulxonadagi to'lovlarni tekshiring."
             })
 
         if occupancy_rate >= 90.0:
             alerts.append({
                 'type': 'success',
-                'title': 'High Occupancy Peak',
-                'message': f'Current occupancy is at {occupancy_rate}%. Consider optimizing dynamic room rate yield.'
+                'title': 'Bandlik juda yuqori',
+                'message': f"Hozirgi bandlik {occupancy_rate}%. Xona narxlarini oshirishni o'ylab ko'ring."
             })
         elif occupancy_rate < 30.0 and total_rooms > 0:
             alerts.append({
                 'type': 'info',
-                'title': 'Low Occupancy Window',
-                'message': f'Current occupancy is at {occupancy_rate}%. Review channel distribution and promotional packages.'
+                'title': 'Bandlik past',
+                'message': f"Hozirgi bandlik {occupancy_rate}%. Reklama va chegirmalar haqida o'ylab ko'ring."
             })
 
         pending_expenses_count = Expense.objects.filter(
@@ -191,8 +192,8 @@ class OwnerExecutiveDashboardView(APIView):
         if pending_expenses_count > 0:
             alerts.append({
                 'type': 'attention',
-                'title': 'Pending Expense Approvals',
-                'message': f'{pending_expenses_count} expense record(s) awaiting Owner review and approval.'
+                'title': 'Tasdiq kutayotgan xarajatlar',
+                'message': f"{pending_expenses_count} ta xarajat boshliq tasdig'ini kutmoqda."
             })
 
         # 5. Trend Chart Data (daily points across period)
@@ -262,17 +263,17 @@ class FinancialReportExportView(APIView):
     def get(self, request, hotel_id):
         start_date, end_date, _ = parse_date_range(request)
         response = HttpResponse(content_type='text/csv')
-        response['Content-Disposition'] = f'attachment; filename="starhotel_financial_report_{hotel_id}_{start_date}_{end_date}.csv"'
+        response['Content-Disposition'] = f'attachment; filename="starhotel_moliya_hisoboti_{hotel_id}_{start_date}_{end_date}.csv"'
 
         writer = csv.writer(response)
-        writer.writerow(['StarHotel Financial Audit Report'])
-        writer.writerow(['Hotel ID', hotel_id])
-        writer.writerow(['Period', f'{start_date} to {end_date}'])
+        writer.writerow(['StarHotel moliyaviy hisoboti'])
+        writer.writerow(['Mehmonxona raqami', hotel_id])
+        writer.writerow(['Davr', f'{start_date} — {end_date}'])
         writer.writerow([])
 
         # Section 1: Revenue Transactions
-        writer.writerow(['--- REVENUE & SETTLED PAYMENTS ---'])
-        writer.writerow(['Date', 'Idempotency Key', 'Booking Ref', 'Provider', 'Amount', 'Currency', 'Status'])
+        writer.writerow(["--- TUSHUM VA TO'LOVLAR ---"])
+        writer.writerow(['Sana', "To'lov kaliti", 'Bron raqami', "To'lov tizimi", 'Summa', 'Valyuta', 'Holati'])
 
         payments = Payment.objects.filter(
             hotel_id=hotel_id,
@@ -284,17 +285,17 @@ class FinancialReportExportView(APIView):
             writer.writerow([
                 p.created_at.strftime('%Y-%m-%d %H:%M'),
                 str(p.idempotency_key),
-                p.booking.reference if p.booking else 'N/A',
+                p.booking.reference if p.booking else "yo'q",
                 p.provider,
                 p.amount,
                 p.currency,
-                p.status
+                p.get_status_display()
             ])
 
         writer.writerow([])
         # Section 2: Operating Expenses
-        writer.writerow(['--- OPERATING EXPENSES ---'])
-        writer.writerow(['Expense Date', 'Title', 'Category', 'Amount', 'Currency', 'Status', 'Recorded By'])
+        writer.writerow(['--- XARAJATLAR ---'])
+        writer.writerow(['Sana', 'Nomi', 'Turi', 'Summa', 'Valyuta', 'Holati', 'Kim yozgan'])
 
         expenses = Expense.objects.filter(
             hotel_id=hotel_id,
@@ -309,8 +310,8 @@ class FinancialReportExportView(APIView):
                 exp.get_category_display(),
                 exp.amount,
                 exp.currency,
-                exp.status,
-                exp.recorded_by.email if exp.recorded_by else 'System'
+                exp.get_status_display(),
+                exp.recorded_by.email if exp.recorded_by else 'Tizim'
             ])
 
         return response

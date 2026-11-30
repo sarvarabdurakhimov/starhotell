@@ -3,7 +3,6 @@
 import { useState } from "react";
 import Link from "next/link";
 import {
-  IconArrowRight,
   IconCheck,
   IconCircleCheck,
 } from "@tabler/icons-react";
@@ -15,7 +14,6 @@ export default function HomePage() {
     {
       title: "1. Xonalar",
       desc: "Xona va narxlar.",
-      badge: "Boshlanishi",
       preview: {
         title: "Xonalar ro'yxati",
         status: "Tayyor",
@@ -26,7 +24,6 @@ export default function HomePage() {
     {
       title: "2. Bron qilish",
       desc: "Oldindan band qilish.",
-      badge: "Xavfsiz",
       preview: {
         title: "Bron tasdiqlandi",
         status: "Faol",
@@ -35,9 +32,8 @@ export default function HomePage() {
       },
     },
     {
-      title: "3. Check-In",
+      title: "3. Joylashtirish",
       desc: "Bir tugmada joylashtirish.",
-      badge: "1 soniyada",
       preview: {
         title: "Joylashtirildi",
         status: "Xonada",
@@ -48,7 +44,6 @@ export default function HomePage() {
     {
       title: "4. Tozalash",
       desc: "Avtomatik tozalash navbati.",
-      badge: "Tozalik",
       preview: {
         title: "Tozalash nazorati",
         status: "Tozalanmoqda",
@@ -63,9 +58,9 @@ export default function HomePage() {
       {/* 1. Header */}
       <header className="bg-stone-900 text-stone-100 border-b border-stone-800 sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2.5">
+          <Link href="/" className="flex items-center gap-2.5 hover:opacity-80 transition">
             <img src="/logo.png" alt="StarHotel" className="w-9 h-9 object-contain" />
-            <span className="font-serif text-lg font-bold tracking-widest uppercase text-white">
+            <span className="font-serif text-lg font-bold tracking-wide text-white">
               StarHotel
             </span>
           </Link>
@@ -81,7 +76,7 @@ export default function HomePage() {
               href="/hotels/1"
               className="px-4 py-2 inline-flex items-center gap-1.5 text-xs font-bold text-stone-900 bg-amber-400 hover:bg-amber-300 rounded shadow transition"
             >
-              Tizimni ko&apos;rish <IconArrowRight className="w-3.5 h-3.5" />
+              Tizimni ko&apos;rish
             </Link>
           </div>
         </div>
@@ -101,20 +96,6 @@ export default function HomePage() {
               Boshliq — pulni, meneger — xonalarni boshqaradi.
             </p>
 
-            <div className="flex flex-wrap gap-3 pt-2">
-              <Link
-                href="/hotels/1"
-                className="px-6 py-3 inline-flex items-center gap-1.5 text-xs uppercase tracking-wider font-bold bg-amber-400 hover:bg-amber-300 text-stone-950 rounded transition shadow"
-              >
-                Tizimni ochish <IconArrowRight className="w-3.5 h-3.5" />
-              </Link>
-              <Link
-                href="/login"
-                className="px-5 py-3 text-xs uppercase tracking-wider font-semibold bg-stone-800 hover:bg-stone-700 text-stone-200 rounded border border-stone-700 transition"
-              >
-                Kirish sahifasi
-              </Link>
-            </div>
           </div>
 
           {/* O'ng tomon: 2 ta asosiy rol */}
@@ -125,7 +106,6 @@ export default function HomePage() {
 
             {/* Boshliq */}
             <div className="p-3.5 bg-stone-900 rounded border border-amber-900/50 flex items-start gap-3">
-              <span className="text-2xl">👑</span>
               <div>
                 <div className="text-xs font-bold text-amber-300 uppercase tracking-wide">Boshliq</div>
                 <p className="text-xs text-stone-300 mt-1">
@@ -136,7 +116,6 @@ export default function HomePage() {
 
             {/* Meneger */}
             <div className="p-3.5 bg-stone-900 rounded border border-emerald-900/50 flex items-start gap-3">
-              <span className="text-2xl">🗝️</span>
               <div>
                 <div className="text-xs font-bold text-emerald-400 uppercase tracking-wide">Meneger</div>
                 <p className="text-xs text-stone-300 mt-1">
@@ -172,12 +151,7 @@ export default function HomePage() {
                       : "bg-stone-50 border-stone-200 hover:bg-white"
                   }`}
                 >
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-stone-900">{s.title}</span>
-                    <span className="text-[10px] uppercase font-bold text-amber-800 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">
-                      {s.badge}
-                    </span>
-                  </div>
+                  <span className="text-xs font-bold text-stone-900">{s.title}</span>
                   <p className="mt-1 text-xs text-stone-600">{s.desc}</p>
                 </div>
               );
@@ -244,7 +218,7 @@ export default function HomePage() {
                 02
               </div>
               <h3 className="font-serif font-bold text-stone-900 text-sm">
-                Tezkor Check-In
+                Tezkor joylashtirish
               </h3>
               <p className="text-xs text-stone-600">
                 Bir zumda joylashtirish.
@@ -276,7 +250,7 @@ export default function HomePage() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {/* Kichik */}
-          <div className="bg-white p-6 rounded border border-stone-300 shadow-sm flex flex-col justify-between space-y-4">
+          <div className="bg-white p-6 rounded border border-stone-300 shadow-sm flex flex-col justify-between space-y-4 hover:-translate-y-1 hover:shadow-xl hover:border-amber-500 transition duration-200">
             <div>
               <div className="flex items-center justify-between">
                 <h3 className="font-serif font-bold text-stone-900 text-base">Kichik</h3>
@@ -297,18 +271,18 @@ export default function HomePage() {
               href="/hotels/1"
               className="flex items-center justify-center gap-1.5 py-2 text-xs font-bold bg-stone-100 hover:bg-stone-200 text-stone-900 rounded border border-stone-300 transition"
             >
-              Tanlash <IconArrowRight className="w-3.5 h-3.5" />
+              Tanlash
             </Link>
           </div>
 
           {/* O'rta */}
-          <div className="bg-stone-900 text-white p-6 rounded border-2 border-amber-500 shadow-lg flex flex-col justify-between space-y-4 relative">
+          <div className="bg-stone-900 text-white p-6 rounded border-2 border-amber-500 shadow-lg flex flex-col justify-between space-y-4 relative hover:-translate-y-1 hover:shadow-2xl hover:border-amber-300 transition duration-200">
             <span className="absolute -top-3 right-6 px-2.5 py-0.5 text-[10px] font-bold bg-amber-400 text-stone-950 uppercase rounded">
               Tavsiya
             </span>
             <div>
               <div className="flex items-center justify-between">
-                <h3 className="font-serif font-bold text-amber-400 text-base">Standard</h3>
+                <h3 className="font-serif font-bold text-amber-400 text-base">Standart</h3>
                 <span className="text-[10px] uppercase font-bold px-2 py-0.5 rounded bg-stone-800 text-stone-300">
                   80 xona
                 </span>
@@ -327,12 +301,12 @@ export default function HomePage() {
               href="/hotels/1"
               className="flex items-center justify-center gap-1.5 py-2 text-xs font-bold bg-amber-400 hover:bg-amber-300 text-stone-950 rounded transition"
             >
-              Tanlash <IconArrowRight className="w-3.5 h-3.5" />
+              Tanlash
             </Link>
           </div>
 
           {/* Katta */}
-          <div className="bg-white p-6 rounded border border-stone-300 shadow-sm flex flex-col justify-between space-y-4">
+          <div className="bg-white p-6 rounded border border-stone-300 shadow-sm flex flex-col justify-between space-y-4 hover:-translate-y-1 hover:shadow-xl hover:border-amber-500 transition duration-200">
             <div>
               <div className="flex items-center justify-between">
                 <h3 className="font-serif font-bold text-stone-900 text-base">Tarmoq</h3>
@@ -353,7 +327,7 @@ export default function HomePage() {
               href="/hotels/1"
               className="flex items-center justify-center gap-1.5 py-2 text-xs font-bold bg-stone-100 hover:bg-stone-200 text-stone-900 rounded border border-stone-300 transition"
             >
-              Tanlash <IconArrowRight className="w-3.5 h-3.5" />
+              Tanlash
             </Link>
           </div>
         </div>
@@ -364,7 +338,7 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <img src="/logo.png" alt="" className="w-6 h-6 object-contain" />
-            <span className="text-white font-serif font-bold uppercase">StarHotel</span>
+            <span className="text-white font-serif font-bold">StarHotel</span>
           </div>
           <div className="flex items-center gap-4 text-[11px]">
             <Link href="/hotels/1" className="hover:text-white transition">Boshqaruv</Link>

@@ -4,11 +4,11 @@ from apps.common.models import TimestampedModel
 
 
 class RoomStatus(models.TextChoices):
-    AVAILABLE = 'available', 'Available'
-    OCCUPIED = 'occupied', 'Occupied'
-    MAINTENANCE = 'maintenance', 'Under Maintenance'
-    CLEANING = 'cleaning', 'Being Cleaned'
-    OUT_OF_ORDER = 'out_of_order', 'Out of Order'
+    AVAILABLE = 'available', "Bo'sh"
+    OCCUPIED = 'occupied', 'Band'
+    MAINTENANCE = 'maintenance', "Ta'mirda"
+    CLEANING = 'cleaning', 'Tozalashda'
+    OUT_OF_ORDER = 'out_of_order', 'Ishlamaydi'
 
 
 class RoomType(TimestampedModel):

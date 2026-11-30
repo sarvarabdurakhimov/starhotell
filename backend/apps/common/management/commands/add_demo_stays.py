@@ -24,22 +24,22 @@ from apps.rooms.models import Room, RoomStatus
 # (room, first, last, phone, nationality, vip, start offset, end offset, kind, paid share, request)
 # kind: "stay" = checked in now, "arrival" = confirmed, "past" = checked out
 STAYS = [
-    ('102', 'Jasur', 'Toshmatov', '+998901112233', 'Uzbekistan', False, -3, 0, 'stay', '1', ''),
-    ('203', 'Anna', 'Schmidt', '+4915123456789', 'Germany', False, -2, 0, 'stay', '0.5', 'Late check-out if possible'),
-    ('301', 'Kenji', 'Tanaka', '+819012345678', 'Japan', True, -1, 1, 'stay', '1', 'Extra pillows'),
-    ('303', 'Dilnoza', 'Rahimova', '+998935556677', 'Uzbekistan', False, -4, 2, 'stay', '0', 'Baby cot'),
-    ('403', 'James', 'Carter', '+447700900123', 'United Kingdom', True, -2, 4, 'stay', '1', 'Airport transfer on departure'),
-    ('205', 'Bobur', 'Aliyev', '+998977778899', 'Uzbekistan', False, -5, 3, 'stay', '0.3', ''),
-    ('102', 'Elena', 'Petrova', '+79161234567', 'Russia', False, 0, 3, 'arrival', '0', 'Arriving around 18:00'),
-    ('104', 'Sardor', 'Karimov', '+998991234567', 'Uzbekistan', False, 0, 2, 'arrival', '0', ''),
-    ('206', 'Marie', 'Dubois', '+33612345678', 'France', False, 0, 4, 'arrival', '0', 'Vegetarian breakfast'),
-    ('302', 'Ali', 'Hassan', '+971501234567', 'UAE', True, 1, 5, 'arrival', '0', ''),
-    ('401', 'Nodira', 'Usmonova', '+998946667788', 'Uzbekistan', False, 2, 6, 'arrival', '0', 'Family with 2 kids'),
-    ('203', 'Lukas', 'Novak', '+420601234567', 'Czechia', False, 3, 5, 'arrival', '0', ''),
-    ('103', 'Aziz', 'Qodirov', '+998901234321', 'Uzbekistan', False, -9, -6, 'past', '1', ''),
-    ('103', 'Sophie', 'Martin', '+33698765432', 'France', False, -5, -2, 'past', '1', ''),
-    ('202', 'Chen', 'Wei', '+8613812345678', 'China', False, -12, -8, 'past', '1', ''),
-    ('301', 'Olga', 'Ivanova', '+79031234567', 'Russia', False, -8, -3, 'past', '1', ''),
+    ('102', 'Jasur', 'Toshmatov', '+998901112233', "O'zbekiston", False, -3, 0, 'stay', '1', ''),
+    ('203', 'Anna', 'Schmidt', '+4915123456789', 'Germaniya', False, -2, 0, 'stay', '0.5', "Iloji bo'lsa, kechroq chiqish"),
+    ('301', 'Kenji', 'Tanaka', '+819012345678', 'Yaponiya', True, -1, 1, 'stay', '1', "Qo'shimcha yostiq"),
+    ('303', 'Dilnoza', 'Rahimova', '+998935556677', "O'zbekiston", False, -4, 2, 'stay', '0', 'Bolalar karavoti'),
+    ('403', 'James', 'Carter', '+447700900123', 'Buyuk Britaniya', True, -2, 4, 'stay', '1', 'Ketishda aeroportga olib borish'),
+    ('205', 'Bobur', 'Aliyev', '+998977778899', "O'zbekiston", False, -5, 3, 'stay', '0.3', ''),
+    ('102', 'Elena', 'Petrova', '+79161234567', 'Rossiya', False, 0, 3, 'arrival', '0', 'Taxminan 18:00 da keladi'),
+    ('104', 'Sardor', 'Karimov', '+998991234567', "O'zbekiston", False, 0, 2, 'arrival', '0', ''),
+    ('206', 'Marie', 'Dubois', '+33612345678', 'Fransiya', False, 0, 4, 'arrival', '0', 'Vegetarian nonushta'),
+    ('302', 'Ali', 'Hassan', '+971501234567', 'BAA', True, 1, 5, 'arrival', '0', ''),
+    ('401', 'Nodira', 'Usmonova', '+998946667788', "O'zbekiston", False, 2, 6, 'arrival', '0', 'Oila, 2 ta bola bilan'),
+    ('203', 'Lukas', 'Novak', '+420601234567', 'Chexiya', False, 3, 5, 'arrival', '0', ''),
+    ('103', 'Aziz', 'Qodirov', '+998901234321', "O'zbekiston", False, -9, -6, 'past', '1', ''),
+    ('103', 'Sophie', 'Martin', '+33698765432', 'Fransiya', False, -5, -2, 'past', '1', ''),
+    ('202', 'Chen', 'Wei', '+8613812345678', 'Xitoy', False, -12, -8, 'past', '1', ''),
+    ('301', 'Olga', 'Ivanova', '+79031234567', 'Rossiya', False, -8, -3, 'past', '1', ''),
 ]
 
 
@@ -97,7 +97,7 @@ class Command(BaseCommand):
                 actual_check_in=(datetime.combine(check_in, time(14, 0), tz) if kind != 'arrival' else None),
                 actual_check_out=(datetime.combine(check_out, time(11, 0), tz) if kind == 'past' else None),
             )
-            BookingAuditLog.objects.create(booking=booking, old_status='', new_status=status, notes='Demo data.')
+            BookingAuditLog.objects.create(booking=booking, old_status='', new_status=status, notes="Sinov ma'lumoti.")
 
             share = Decimal(paid_share)
             if share > 0:

@@ -227,7 +227,7 @@ export default function BookingsPage() {
                 </td>
                 <td className="py-3 px-4 font-bold text-stone-900">№ {b.room_number}</td>
                 <td className="py-3 px-4 font-mono text-stone-600">
-                  {b.check_in} &rarr; {b.check_out}
+                  {b.check_in} — {b.check_out}
                 </td>
                 <td className="py-3 px-4 text-right font-mono font-bold text-stone-900">
                   {money(b.total_amount)}
@@ -370,7 +370,7 @@ export default function BookingsPage() {
                         onClick={() => action.mutate({ id: b.id, kind: "check-in" })}
                         className="px-2.5 py-1 bg-stone-900 hover:bg-stone-800 text-white rounded text-[11px] font-semibold transition shadow-sm disabled:opacity-50"
                       >
-                        Check-in
+                        Joylashtirish
                       </button>
                       {!isCancelAsked(b) && (
                         <button
@@ -394,7 +394,7 @@ export default function BookingsPage() {
                       onClick={() => action.mutate({ id: b.id, kind: "check-out" })}
                       className="px-2.5 py-1 bg-stone-200 hover:bg-stone-300 text-stone-900 rounded text-[11px] font-semibold transition disabled:opacity-50"
                     >
-                      Check-out
+                      Chiqarish
                     </button>
                   )}
                 </td>

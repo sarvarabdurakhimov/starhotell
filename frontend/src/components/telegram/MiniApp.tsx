@@ -107,6 +107,8 @@ const T = {
     guests: "Mehmonlar",
     search: "Bo'sh xonalarni ko'rish",
     nights: (n: number) => `${n} kecha`,
+    guestsN: (n: number) => `${n} kishi`,
+    cancelAsked: "Bekor qilish so'raldi",
     perNight: "1 kecha",
     upTo: (n: number) => `${n} kishigacha`,
     noRooms: "Bu sanalarda bo'sh xona yo'q. Boshqa sanalarni tanlang.",
@@ -145,7 +147,7 @@ const T = {
     myOrders: "Buyurtmalarim",
     cancelOrder: "Bekor qilish",
     confirmCancelOrder: "Buyurtmani bekor qilasizmi?",
-    orderStatus: { new: "⏳ Yuborildi", accepted: "🛎 Qabul qilindi", delivered: "✅ Yetkazildi", cancelled: "❌ Bekor qilindi" },
+    orderStatus: { new: "Yuborildi", accepted: "Qabul qilindi", delivered: "Yetkazildi", cancelled: "Bekor qilindi" },
     menuEmpty: "Mehmonxona hali menyu qo'shmagan.",
   },
   ru: {
@@ -158,6 +160,8 @@ const T = {
     guests: "Гости",
     search: "Показать свободные номера",
     nights: (n: number) => `${n} ноч.`,
+    guestsN: (n: number) => `${n} чел.`,
+    cancelAsked: "Запрошена отмена",
     perNight: "1 ночь",
     upTo: (n: number) => `до ${n} чел.`,
     noRooms: "На эти даты свободных номеров нет. Выберите другие даты.",
@@ -196,7 +200,7 @@ const T = {
     myOrders: "Мои заказы",
     cancelOrder: "Отменить",
     confirmCancelOrder: "Отменить заказ?",
-    orderStatus: { new: "⏳ Отправлен", accepted: "🛎 Принят", delivered: "✅ Доставлен", cancelled: "❌ Отменён" },
+    orderStatus: { new: "Отправлен", accepted: "Принят", delivered: "Доставлен", cancelled: "Отменён" },
     menuEmpty: "Отель ещё не добавил меню.",
   },
 };
@@ -502,7 +506,7 @@ export function MiniApp({ botId }: { botId: string }) {
       body = (
         <>
           <div className="mb-3 text-sm" style={{ color: C.hint }}>
-            🛏 {t.room(svc.stay.room_number)} · {t.payNote}
+            {t.room(svc.stay.room_number)} · {t.payNote}
           </div>
           {alert(notice, C.link)}
           {svc.items.length === 0 && alert(t.menuEmpty, C.hint)}
@@ -598,7 +602,7 @@ export function MiniApp({ botId }: { botId: string }) {
                   {fmtDate(b.check_in)} — {fmtDate(b.check_out)} · {t.nights(b.nights)}
                 </div>
                 <div className="mt-2 text-sm">{b.status_text}</div>
-                {b.cancel_pending && <div className="text-xs" style={{ color: C.hint }}>📨</div>}
+                {b.cancel_pending && <div className="text-xs" style={{ color: C.hint }}>{t.cancelAsked}</div>}
                 <div className="mt-3 flex gap-2">
                   {b.can_pay && (
                     <button disabled={busy} onClick={() => act(b, "pay")} className={primary}
@@ -624,8 +628,7 @@ export function MiniApp({ botId }: { botId: string }) {
   } else if (step === "done") {
     body = (
       <div className="pt-10 text-center">
-        <div className="text-5xl">✅</div>
-        <h2 className="mt-4 text-xl font-bold">{t.doneTitle}</h2>
+        <h2 className="text-xl font-bold">{t.doneTitle}</h2>
         <p className="mt-2 text-sm" style={{ color: C.hint }}>{t.doneText(doneRef)}</p>
         <div className="mt-8 space-y-2">
           <button className={primary} style={{ background: C.button, color: C.buttonText }}
@@ -698,7 +701,7 @@ export function MiniApp({ botId }: { botId: string }) {
     body = (
       <>
         <div className="mb-3 text-sm" style={{ color: C.hint }}>
-          {fmtDate(checkIn)} — {fmtDate(checkOut)} · {t.nights(nights)} · {guests} 👤
+          {fmtDate(checkIn)} — {fmtDate(checkOut)} · {t.nights(nights)} · {t.guestsN(guests)}
         </div>
         {results && results.length === 0 && alert(t.noRooms, C.hint)}
         <div className="space-y-3">
@@ -708,7 +711,7 @@ export function MiniApp({ botId }: { botId: string }) {
               <div className="font-semibold">{rt.name}</div>
               {rt.description && <p className="mt-1 text-sm" style={{ color: C.hint }}>{rt.description}</p>}
               {rt.amenities.length > 0 && (
-                <p className="mt-1 text-xs" style={{ color: C.hint }}>✨ {rt.amenities.join(", ")}</p>
+                <p className="mt-1 text-xs" style={{ color: C.hint }}>{rt.amenities.join(", ")}</p>
               )}
               <div className="mt-3 flex items-center justify-between gap-2">
                 <div>
@@ -716,7 +719,7 @@ export function MiniApp({ botId }: { botId: string }) {
                     {som(rt.total)}
                     {!!rt.discount_percent && (
                       <span className="ml-2 rounded-md px-1.5 py-0.5 text-xs font-semibold"
-                        style={{ background: C.button, color: C.buttonText }}>🎁 −{rt.discount_percent}%</span>
+                        style={{ background: C.button, color: C.buttonText }}>−{rt.discount_percent}%</span>
                     )}
                   </div>
                   <div className="text-xs" style={{ color: C.hint }}>{t.nights(nights)} · {t.upTo(rt.max_occupancy)}</div>
@@ -738,7 +741,7 @@ export function MiniApp({ botId }: { botId: string }) {
         <div className="rounded-2xl p-3" style={{ background: C.card }}>
           <div className="font-semibold">{chosen.name}</div>
           <div className="text-sm" style={{ color: C.hint }}>
-            {fmtDate(checkIn)} — {fmtDate(checkOut)} · {t.nights(nights)} · {guests} 👤
+            {fmtDate(checkIn)} — {fmtDate(checkOut)} · {t.nights(nights)} · {t.guestsN(guests)}
           </div>
           <div className="mt-2 flex justify-between text-sm">
             <span>{t.total}</span>

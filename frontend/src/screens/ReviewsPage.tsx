@@ -55,7 +55,7 @@ export default function ReviewsPage() {
       <div className="pb-4 border-b border-stone-200">
         <h1 className="text-2xl font-serif font-bold text-stone-900">Sharhlar</h1>
         <p className="text-xs text-stone-500 mt-1 flex items-center gap-1">
-          <IconBrandTelegram className="w-3.5 h-3.5 text-sky-600" /> Mijozlar check-out&apos;dan keyin Telegram botda baho beradi.
+          <IconBrandTelegram className="w-3.5 h-3.5 text-sky-600" /> Mijozlar mehmonxonadan chiqqandan keyin Telegram botda baho beradi.
         </p>
       </div>
 

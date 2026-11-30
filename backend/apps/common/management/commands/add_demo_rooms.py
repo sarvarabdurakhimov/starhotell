@@ -14,16 +14,16 @@ from apps.hotels.models import Hotel
 from apps.rooms.models import Room, RoomStatus, RoomType
 
 ROOM_TYPES = {
-    'economy': ('Economy Single', '60.00', 1, 'Compact single room for solo travelers.',
-                ['Single Bed', 'High-speed WiFi', 'Shower']),
-    'standard': ('Standard Twin Room', '95.00', 2, 'Comfortable twin room suitable for business travelers.',
-                 ['Twin Beds', 'Work Desk', 'Ensuite Bathroom', 'High-speed WiFi']),
-    'deluxe': ('Deluxe King Suite', '180.00', 2, 'Spacious king suite with panoramic views of ancient minarets.',
-               ['King Bed', 'Balcony', 'Minibar', 'High-speed WiFi', 'Espresso Machine']),
-    'family': ('Family Suite', '240.00', 4, 'Two-room suite with a king bed and two singles.',
-               ['King Bed', 'Two Single Beds', 'Living Area', 'Minibar', 'High-speed WiFi']),
-    'presidential': ('Presidential Suite', '450.00', 2, 'Top-floor suite with private terrace and lounge.',
-                     ['King Bed', 'Private Terrace', 'Jacuzzi', 'Lounge', 'Butler Service']),
+    'economy': ('Ekonom, bir kishilik', '60.00', 1, "Yolg'iz sayohatchilar uchun ixcham xona.",
+                ['Bir kishilik karavot', 'Tezkor internet', 'Dush']),
+    'standard': ('Standart, ikki kishilik', '95.00', 2, 'Ish safaridagilar uchun qulay ikki karavotli xona.',
+                 ['Ikkita karavot', 'Ish stoli', 'Xona ichida hammom', 'Tezkor internet']),
+    'deluxe': ('Lyuks, katta karavotli', '180.00', 2, "Qadimiy minoralar ko'rinib turadigan keng xona.",
+               ['Katta karavot', 'Balkon', 'Minibar', 'Tezkor internet', 'Qahva mashinasi']),
+    'family': ('Oilaviy xona', '240.00', 4, 'Ikki xonali: bitta katta va ikkita bir kishilik karavot.',
+               ['Katta karavot', 'Ikkita bir kishilik karavot', 'Dam olish burchagi', 'Minibar', 'Tezkor internet']),
+    'presidential': ('Prezident xonasi', '450.00', 2, 'Eng yuqori qavatda, shaxsiy ayvon va dam olish xonasi bilan.',
+                     ['Katta karavot', 'Shaxsiy ayvon', 'Jakuzi', 'Dam olish xonasi', 'Shaxsiy xizmatchi']),
 }
 
 # floor -> list of (room number, type key)

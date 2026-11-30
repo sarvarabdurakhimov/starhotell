@@ -5,10 +5,10 @@ from apps.common.models import TimestampedModel
 
 
 class HousekeepingStatus(models.TextChoices):
-    DIRTY = 'dirty', 'Needs Cleaning'
-    IN_PROGRESS = 'in_progress', 'Cleaning In Progress'
-    CLEAN = 'clean', 'Cleaned'
-    INSPECTED = 'inspected', 'Inspected & Approved'
+    DIRTY = 'dirty', 'Kutilmoqda'
+    IN_PROGRESS = 'in_progress', 'Jarayonda'
+    CLEAN = 'clean', 'Tozalangan'
+    INSPECTED = 'inspected', 'Tayyor'
 
 
 class HousekeepingTask(TimestampedModel):

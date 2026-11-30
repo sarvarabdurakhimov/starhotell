@@ -8,12 +8,12 @@ from apps.common.models import TimestampedModel
 
 
 class BookingStatus(models.TextChoices):
-    PENDING = 'pending', 'Pending'
-    CONFIRMED = 'confirmed', 'Confirmed'
-    CHECKED_IN = 'checked_in', 'Checked In'
-    CHECKED_OUT = 'checked_out', 'Checked Out'
-    CANCELLED = 'cancelled', 'Cancelled'
-    NO_SHOW = 'no_show', 'No Show'
+    PENDING = 'pending', "So'rov"
+    CONFIRMED = 'confirmed', 'Tasdiqlangan'
+    CHECKED_IN = 'checked_in', 'Joylashgan'
+    CHECKED_OUT = 'checked_out', 'Chiqib ketgan'
+    CANCELLED = 'cancelled', 'Bekor qilingan'
+    NO_SHOW = 'no_show', 'Kelmadi'
 
 
 # Valid status transitions state machine
@@ -28,7 +28,7 @@ STATUS_TRANSITIONS = {
 
 
 class BookingSource(models.TextChoices):
-    PANEL = 'panel', 'Panel'
+    PANEL = 'panel', 'Boshqaruv paneli'
     TELEGRAM = 'telegram', 'Telegram bot'
 
 
@@ -103,9 +103,9 @@ class Booking(TimestampedModel):
         if self.check_in and self.check_out and self.check_in >= self.check_out:
             raise ValidationError('Check-out date must be after check-in date.')
         if self.room_id and self.hotel_id and self.room.hotel_id != self.hotel_id:
-            raise ValidationError('Room does not belong to this hotel.')
+            raise ValidationError('Bu xona shu mehmonxonaga tegishli emas.')
         if self.guest_id and self.hotel_id and self.guest.hotel_id != self.hotel_id:
-            raise ValidationError('Guest does not belong to this hotel.')
+            raise ValidationError('Bu mehmon shu mehmonxonaga tegishli emas.')
 
     def can_transition_to(self, new_status: str) -> bool:
         return new_status in STATUS_TRANSITIONS.get(self.status, [])
