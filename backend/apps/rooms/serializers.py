@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import Room, RoomType, RoomStatus
+from .models import SeasonalRate, Room, RoomType, RoomStatus
 
 
 class RoomTypeSerializer(serializers.ModelSerializer):
@@ -43,4 +43,20 @@ class RoomSerializer(serializers.ModelSerializer):
                 raise serializers.ValidationError({
                     'status': 'Xonada ayni vaqtda yashayotgan mehmon mavjud. Mehmon checkout qilmasdan xonani mavjud (available) deb belgilab bo‘lmaydi.'
                 })
+        return attrs
+
+
+class SeasonalRateSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = SeasonalRate
+        fields = ('id', 'name', 'start_date', 'end_date', 'price')
+
+    def validate_price(self, value):
+        if value <= 0:
+            raise serializers.ValidationError("Narx noldan katta bo'lishi kerak.")
+        return value
+
+    def validate(self, attrs):
+        if attrs['end_date'] < attrs['start_date']:
+            raise serializers.ValidationError({'end_date': "Tugash sanasi boshlanishidan oldin bo'lmasin."})
         return attrs

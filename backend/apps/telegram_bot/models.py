@@ -24,6 +24,7 @@ class BotConfig(TimestampedModel):
 
     # Optional chat (e.g. a managers' group) that gets a message about each new request
     notify_chat_id = models.CharField(max_length=32, blank=True)
+    daily_report_sent_on = models.DateField(null=True, blank=True)  # the evening report goes out once a day
 
     webhook_secret = models.CharField(max_length=64, default=_secret)
     last_update_id = models.BigIntegerField(default=0)  # long-polling offset

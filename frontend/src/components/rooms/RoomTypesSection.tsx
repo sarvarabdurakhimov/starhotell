@@ -2,14 +2,149 @@
 
 // Room types with their photos and description: what guests see in the Telegram bot.
 import { useRef, useState } from "react";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { IconPencil, IconPhotoPlus, IconTrash, IconUsers, IconX } from "@tabler/icons-react";
 import { apiClient } from "@/lib/api/client";
 import { apiError, money } from "@/lib/api/helpers";
 import { usePanel } from "@/lib/panel-context";
-import type { RoomType } from "@/types";
+import type { RoomType, SeasonalRate } from "@/types";
 
 const MAX_PHOTOS = 8;
+
+const EMPTY_RATE = { name: "", start_date: "", end_date: "", price: "" };
+
+/** Seasonal prices of one room type: a different nightly price between two dates (both included). */
+function SeasonalRates({ rt, canManage }: { rt: RoomType; canManage: boolean }) {
+  const { hotelId } = usePanel();
+  const queryClient = useQueryClient();
+  const [adding, setAdding] = useState(false);
+  const [form, setForm] = useState(EMPTY_RATE);
+  const [error, setError] = useState<string | null>(null);
+  const key = ["seasonal-rates", hotelId, rt.id];
+  const base = `/rooms/hotels/${hotelId}/room-types/${rt.id}/rates/`;
+
+  const { data: rates = [] } = useQuery({
+    queryKey: key,
+    queryFn: async () => (await apiClient.get<SeasonalRate[]>(base)).data,
+    enabled: !!hotelId,
+  });
+  const refresh = () => queryClient.invalidateQueries({ queryKey: key });
+
+  const add = useMutation({
+    mutationFn: () => apiClient.post(base, form),
+    onSuccess: () => {
+      setForm(EMPTY_RATE);
+      setAdding(false);
+      setError(null);
+      refresh();
+    },
+    onError: (err) => setError(apiError(err)),
+  });
+  const remove = useMutation({
+    mutationFn: (id: number) => apiClient.delete(`${base}${id}/`),
+    onSuccess: refresh,
+    onError: (err) => setError(apiError(err)),
+  });
+
+  const field = "w-full px-2 py-1.5 border border-stone-300 rounded focus:border-stone-900 outline-none";
+  if (!canManage && rates.length === 0) return null;
+  return (
+    <div className="pt-3 border-t border-stone-100 space-y-2 text-xs">
+      <div className="flex items-center justify-between">
+        <span className="font-bold text-stone-800">Mavsumiy narxlar</span>
+        {canManage && !adding && (
+          <button
+            onClick={() => setAdding(true)}
+            className="px-2 py-1 font-semibold text-stone-700 hover:text-stone-950 hover:bg-stone-100 rounded border border-stone-300 transition"
+          >
+            Qo&apos;shish
+          </button>
+        )}
+      </div>
+
+      {rates.length === 0 && !adding && (
+        <p className="text-[11px] text-stone-400">Yo&apos;q. Hamma kunlar asosiy narxda.</p>
+      )}
+      {rates.map((r) => (
+        <div key={r.id} className="flex items-center justify-between gap-2 p-2 rounded bg-stone-50 border border-stone-200 hover:border-stone-400 transition">
+          <div>
+            <div className="font-semibold text-stone-900">{r.name || "Mavsum"}</div>
+            <div className="text-[11px] text-stone-500 font-mono">{r.start_date} — {r.end_date}</div>
+          </div>
+          <div className="flex items-center gap-2">
+            <span className="font-mono font-bold text-stone-900">{money(r.price)}</span>
+            {canManage && (
+              <button
+                onClick={() => confirm("Bu mavsumiy narxni o'chirasizmi?") && remove.mutate(r.id)}
+                title="O'chirish"
+                aria-label="O'chirish"
+                className="p-1 rounded text-rose-700 hover:bg-rose-50 transition"
+              >
+                <IconTrash className="w-3.5 h-3.5" />
+              </button>
+            )}
+          </div>
+        </div>
+      ))}
+
+      {adding && (
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            add.mutate();
+          }}
+          className="space-y-2 p-2 rounded border border-stone-300 bg-white"
+        >
+          <input
+            value={form.name}
+            onChange={(e) => setForm({ ...form, name: e.target.value })}
+            placeholder="Nomi, masalan: Yoz, Navro'z"
+            maxLength={100}
+            className={field}
+          />
+          <div className="grid grid-cols-2 gap-2">
+            <label className="space-y-0.5">
+              <span className="text-[10px] font-bold uppercase text-stone-500">Boshlanishi</span>
+              <input type="date" required value={form.start_date}
+                onChange={(e) => setForm({ ...form, start_date: e.target.value })} className={field} />
+            </label>
+            <label className="space-y-0.5">
+              <span className="text-[10px] font-bold uppercase text-stone-500">Tugashi</span>
+              <input type="date" required value={form.end_date} min={form.start_date || undefined}
+                onChange={(e) => setForm({ ...form, end_date: e.target.value })} className={field} />
+            </label>
+          </div>
+          <label className="block space-y-0.5">
+            <span className="text-[10px] font-bold uppercase text-stone-500">Bir kecha narxi (so&apos;m)</span>
+            <input type="number" required min={1} value={form.price}
+              onChange={(e) => setForm({ ...form, price: e.target.value })} className={field} />
+          </label>
+          <div className="flex justify-end gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setAdding(false);
+                setForm(EMPTY_RATE);
+                setError(null);
+              }}
+              className="px-3 py-1 text-stone-600 hover:bg-stone-100 rounded font-semibold transition"
+            >
+              Bekor
+            </button>
+            <button
+              type="submit"
+              disabled={add.isPending}
+              className="px-3 py-1 bg-stone-900 hover:bg-stone-700 text-white rounded font-semibold disabled:opacity-50 transition"
+            >
+              Saqlash
+            </button>
+          </div>
+        </form>
+      )}
+      {error && <div className="p-2 rounded bg-rose-50 border border-rose-200 text-rose-800 text-[11px]">{error}</div>}
+    </div>
+  );
+}
 
 function RoomTypeCard({ rt, canManage }: { rt: RoomType; canManage: boolean }) {
   const { hotelId } = usePanel();
@@ -146,6 +281,8 @@ function RoomTypeCard({ rt, canManage }: { rt: RoomType; canManage: boolean }) {
         )}
       </div>
       {photos.length === 0 && !canManage && <p className="text-[11px] text-stone-400">Rasm yo&apos;q</p>}
+
+      <SeasonalRates rt={rt} canManage={canManage} />
 
       <input
         ref={fileInput}

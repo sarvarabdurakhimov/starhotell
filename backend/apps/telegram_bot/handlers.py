@@ -7,6 +7,7 @@ from datetime import date, timedelta
 from apps.bookings.models import BookingStatus
 from apps.common.money import som
 from apps.rooms.models import RoomType, RoomTypePhoto
+from apps.rooms.pricing import stay_total
 
 from . import services as svc
 from .api import TelegramAPI, TelegramError
@@ -197,7 +198,7 @@ def show_rooms(c: Ctx):
     for rt in types:
         caption = c.t(
             'room_caption', name=rt.name, description=(rt.description or '')[:300], occupancy=rt.max_occupancy,
-            nights=nights, total=svc.stay_price_text(c.chat, rt.base_price * nights, pct),
+            nights=nights, total=svc.stay_price_text(c.chat, stay_total(rt, ci, co), pct),
         )
         if rt.amenities:
             caption += '\n' + c.t('room_amenities', amenities=', '.join(map(str, rt.amenities))[:200])
@@ -241,7 +242,7 @@ def show_summary(c: Ctx):
     return c.ask_more(
         c.t('summary', hotel=c.bot.hotel.name, room_type=rt.name, check_in=svc.fmt_date(ci), check_out=svc.fmt_date(co),
             nights=nights, guests=d['guests'], name=f'{c.chat.first_name} {c.chat.last_name}'.strip(),
-            phone=c.chat.phone, total=svc.stay_price_text(c.chat, rt.base_price * nights)),
+            phone=c.chat.phone, total=svc.stay_price_text(c.chat, stay_total(rt, ci, co))),
         {'inline_keyboard': [
             [{'text': c.t('confirm'), 'callback_data': 'ok'}, {'text': c.t('cancel'), 'callback_data': 'no'}],
             [{'text': c.t('edit_details'), 'callback_data': 'ed'}],

@@ -139,6 +139,14 @@ export interface RoomType {
   created_at: string;
 }
 
+export interface SeasonalRate {
+  id: number;
+  name: string;
+  start_date: string;
+  end_date: string;
+  price: string;
+}
+
 export type RoomStatus = 'available' | 'occupied' | 'maintenance' | 'cleaning' | 'out_of_order';
 
 export interface Room {

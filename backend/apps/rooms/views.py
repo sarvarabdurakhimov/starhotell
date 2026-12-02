@@ -9,8 +9,8 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from apps.common.permissions import IsHotelMember, IsHotelManager
-from .models import Room, RoomType, RoomTypePhoto
-from .serializers import RoomSerializer, RoomTypeSerializer
+from .models import Room, RoomType, RoomTypePhoto, SeasonalRate
+from .serializers import RoomSerializer, RoomTypeSerializer, SeasonalRateSerializer
 
 
 class RoomTypeListCreateView(generics.ListCreateAPIView):
@@ -266,3 +266,30 @@ class RoomTypeDetailView(generics.RetrieveUpdateAPIView):
 
     def get_queryset(self):
         return RoomType.objects.filter(hotel_id=self.kwargs['hotel_id'])
+
+
+class SeasonalRateListView(APIView):
+    """GET/POST /api/v1/rooms/hotels/{hotel_id}/room-types/{type_id}/rates/"""
+
+    def get_permissions(self):
+        return [IsHotelManager()] if self.request.method == 'POST' else [IsHotelMember()]
+
+    def get(self, request, hotel_id, type_id):
+        rt = get_object_or_404(RoomType, pk=type_id, hotel_id=hotel_id)
+        return Response(SeasonalRateSerializer(rt.seasonal_rates.all(), many=True).data)
+
+    def post(self, request, hotel_id, type_id):
+        rt = get_object_or_404(RoomType, pk=type_id, hotel_id=hotel_id)
+        ser = SeasonalRateSerializer(data=request.data)
+        ser.is_valid(raise_exception=True)
+        ser.save(room_type=rt)
+        return Response(ser.data, status=201)
+
+
+class SeasonalRateDetailView(APIView):
+    """DELETE /api/v1/rooms/hotels/{hotel_id}/room-types/{type_id}/rates/{pk}/"""
+    permission_classes = [IsHotelManager]
+
+    def delete(self, request, hotel_id, type_id, pk):
+        get_object_or_404(SeasonalRate, pk=pk, room_type_id=type_id, room_type__hotel_id=hotel_id).delete()
+        return Response(status=204)

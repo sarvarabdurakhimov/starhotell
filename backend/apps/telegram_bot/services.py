@@ -9,7 +9,7 @@ Telegram booking lifecycle.
 """
 import html
 import logging
-from datetime import date, timedelta
+from datetime import date, datetime, time as dtime, timedelta
 from decimal import ROUND_HALF_UP, Decimal
 from zoneinfo import ZoneInfo
 
@@ -566,4 +566,61 @@ def send_reminders(now=None) -> int:
             if _remind_once(b, 'review'):
                 ask_review(b)
                 sent += 1
+    return sent
+
+
+# ── daily report for the hotel's management chat (run by the scheduled job) ──
+
+DAILY_REPORT_HOUR = 21  # hotel's local time
+
+
+def daily_report_text(hotel, today: date) -> str:
+    from django.db.models import Sum
+    from apps.payments.models import Payment
+    from apps.payments.refunds import PAID_STATUSES
+    tz = timezone.get_current_timezone()
+    try:
+        tz = ZoneInfo(hotel.timezone)
+    except Exception:
+        pass
+    revenue = Payment.objects.filter(
+        hotel_id=hotel.id, status__in=PAID_STATUSES, created_at__date=today,
+    ).aggregate(s=Sum('amount'))['s'] or Decimal('0')
+    total_rooms = Room.objects.filter(hotel_id=hotel.id).count()
+    occupied = Booking.objects.filter(hotel_id=hotel.id, status=BookingStatus.CHECKED_IN).count()
+    pct = round(occupied * 100 / total_rooms) if total_rooms else 0
+    tomorrow = today + timedelta(days=1)
+    arriving = Booking.objects.filter(hotel_id=hotel.id, check_in=tomorrow,
+                                      status__in=[BookingStatus.PENDING, BookingStatus.CONFIRMED]).count()
+    leaving = Booking.objects.filter(hotel_id=hotel.id, check_out=tomorrow, status=BookingStatus.CHECKED_IN).count()
+    start = timezone.make_aware(datetime.combine(today, dtime.min), tz)
+    new = Booking.objects.filter(hotel_id=hotel.id, created_at__gte=start,
+                                 created_at__lt=start + timedelta(days=1)).count()
+    return (
+        f"<b>{html.escape(hotel.name)}: kunlik hisobot</b> ({fmt_date(today)})\n\n"
+        f"Bugungi tushum: <b>{som(revenue)}</b>\n"
+        f"Bandlik: <b>{occupied} / {total_rooms}</b> xona ({pct}%)\n"
+        f"Bugun yangi bronlar: <b>{new}</b>\n\n"
+        f"Ertaga keladi: <b>{arriving}</b>\n"
+        f"Ertaga ketadi: <b>{leaving}</b>"
+    )
+
+
+def send_daily_reports(now=None) -> int:
+    """After 21:00 hotel time, send the day's summary to the management chat, once a day."""
+    now = now or timezone.now()
+    sent = 0
+    for bot in BotConfig.objects.filter(is_active=True).exclude(notify_chat_id='').select_related('hotel'):
+        try:
+            local = timezone.localtime(now, ZoneInfo(bot.hotel.timezone))
+        except Exception:
+            local = timezone.localtime(now)
+        today = local.date()
+        if local.hour < DAILY_REPORT_HOUR or bot.daily_report_sent_on == today:
+            continue
+        # claim the day first, so two overlapping runs cannot both send it
+        if not BotConfig.objects.filter(pk=bot.pk).exclude(daily_report_sent_on=today).update(daily_report_sent_on=today):
+            continue
+        notify_managers(bot, daily_report_text(bot.hotel, today))
+        sent += 1
     return sent

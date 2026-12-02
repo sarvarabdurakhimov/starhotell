@@ -24,6 +24,7 @@ from rest_framework.views import APIView
 
 from apps.bookings.models import BookingStatus
 from apps.rooms.models import RoomType
+from apps.rooms.pricing import stay_total
 
 from . import services as svc
 from .api import TelegramError
@@ -144,15 +145,17 @@ def _photos(rt: RoomType) -> list:
     return [photo_url(p.id) for p in rt.photos.all()]
 
 
-def _room_type(bot, rt: RoomType, nights: int = 0, pct=0) -> dict:
-    """pct: the guest's returning-guest discount; the total is what the booking will actually cost."""
-    total = rt.base_price * nights
+def _room_type(bot, rt: RoomType, nights: int = 0, pct=0, check_in=None, check_out=None) -> dict:
+    """pct: the guest's returning-guest discount; the total is what the booking will actually cost.
+    With dates, seasonal prices count and the nightly price shown is the stay's average."""
+    total = stay_total(rt, check_in, check_out) if nights and check_in else rt.base_price * nights
+    per_night = (total / nights) if nights else rt.base_price
     if pct:
         total -= (total * pct / 100).quantize(Decimal('1'), rounding=ROUND_HALF_UP)
     return {
         'id': rt.id, 'name': rt.name, 'description': rt.description, 'max_occupancy': rt.max_occupancy,
         'amenities': [str(a) for a in (rt.amenities or [])],
-        'price_per_night': svc.uzs_amount(bot, rt.base_price),
+        'price_per_night': svc.uzs_amount(bot, per_night),
         'total': svc.uzs_amount(bot, total) if nights else None,
         'discount_percent': float(pct or 0),
         'photos': _photos(rt),
@@ -228,7 +231,7 @@ class AvailabilityView(WebAppView):
         types = svc.available_room_types(self.bot.hotel_id, ci, co, guests)
         pct = svc.chat_loyalty_percent(self.chat)
         return Response({'nights': nights, 'discount_percent': float(pct),
-                         'room_types': [_room_type(self.bot, rt, nights, pct) for rt in types]})
+                         'room_types': [_room_type(self.bot, rt, nights, pct, ci, co) for rt in types]})
 
 
 PHONE_RE = re.compile(r'^\+?\d{9,15}$')

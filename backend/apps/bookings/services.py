@@ -83,10 +83,12 @@ def create_booking(
     except Guest.DoesNotExist:
         raise ValidationError({'guest': 'Bu mehmonxonada bunday mehmon topilmadi.'})
 
+    from apps.rooms.pricing import stay_total
     nights = (check_out - check_in).days
-    rate = room.room_type.base_price
-    discount = loyalty_discount(hotel_id, guest.id, rate * nights)
-    total = rate * nights - discount
+    full = stay_total(room.room_type, check_in, check_out)  # seasonal prices included
+    rate = (full / nights).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP) if nights else room.room_type.base_price
+    discount = loyalty_discount(hotel_id, guest.id, full)
+    total = full - discount
 
     booking = Booking.objects.create(
         hotel_id=hotel_id,

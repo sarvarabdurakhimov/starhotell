@@ -67,3 +67,19 @@ class RoomTypePhoto(TimestampedModel):
 
     def __str__(self) -> str:
         return f'Photo {self.pk} of {self.room_type}'
+
+
+class SeasonalRate(TimestampedModel):
+    """A different nightly price for a room type between two dates (both included): summer, holidays...
+    Where seasons overlap, the one added last wins."""
+    room_type = models.ForeignKey(RoomType, on_delete=models.CASCADE, related_name='seasonal_rates')
+    name = models.CharField(max_length=100, blank=True)
+    start_date = models.DateField()
+    end_date = models.DateField()
+    price = models.DecimalField(max_digits=10, decimal_places=2)
+
+    class Meta:
+        ordering = ['start_date', 'id']
+
+    def __str__(self):
+        return f'{self.room_type.name}: {self.start_date} - {self.end_date} ({self.price})'
