@@ -1,27 +1,3 @@
-export interface User {
-  id: number;
-  email: string;
-  first_name: string;
-  last_name: string;
-  full_name: string;
-  phone_number?: string;
-  is_email_verified: boolean;
-  created_at: string;
-}
-
-export interface HotelSettings {
-  check_in_time: string;
-  check_out_time: string;
-  max_advance_booking_days: number;
-  cancellation_hours: number;
-  allow_same_day_booking: boolean;
-  tax_rate_percent: string;
-  breakfast_included_default: boolean;
-  terms_and_conditions: string;
-  loyalty_min_stays: number; // 0 = returning-guest discount off
-  loyalty_discount_percent: string;
-}
-
 export interface Hotel {
   id: number;
   name: string;
@@ -41,39 +17,6 @@ export interface Hotel {
   is_active: boolean;
   star_rating: number;
   description: string;
-  settings?: HotelSettings;
-  created_at: string;
-}
-
-export type ExpenseCategory =
-  | 'salaries'
-  | 'utilities'
-  | 'maintenance'
-  | 'supplies'
-  | 'marketing'
-  | 'food_beverage'
-  | 'taxes_licenses'
-  | 'software'
-  | 'other';
-
-export type ExpenseStatus = 'pending_approval' | 'approved' | 'rejected' | 'reversed';
-
-export interface Expense {
-  id: number;
-  hotel: number;
-  category: ExpenseCategory;
-  category_display: string;
-  title: string;
-  description: string;
-  amount: string;
-  currency: string;
-  expense_date: string;
-  status: ExpenseStatus;
-  status_display: string;
-  recorded_by: number;
-  recorded_by_name?: string;
-  approved_by?: number;
-  reversal_reason?: string;
   created_at: string;
 }
 

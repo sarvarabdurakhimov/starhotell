@@ -21,7 +21,6 @@ urlpatterns = [
     path('api/v1/', include([
         path('auth/', include('apps.users.urls', namespace='users')),
         path('hotels/', include('apps.hotels.urls', namespace='hotels')),
-        path('organizations/', include('apps.organizations.urls', namespace='organizations')),
         path('memberships/', include('apps.memberships.urls', namespace='memberships')),
         path('rooms/', include('apps.rooms.urls', namespace='rooms')),
         path('guests/', include('apps.guests.urls', namespace='guests')),

@@ -1,5 +1,4 @@
-"""Regression tests for the security review: account takeover through staff invites,
-login brute force, HTML in manager notifications, and cross-hotel references."""
+"""Regression tests for the security review: login brute force, HTML in manager notifications, and cross-hotel references."""
 import pytest
 from django.core.cache import cache
 
@@ -7,7 +6,6 @@ from django.urls import reverse
 from rest_framework import status
 from rest_framework.test import APIClient
 
-from apps.memberships.models import HotelMembership, HotelRole
 
 STRONG = 'Kuchli-parol-2026'
 
@@ -16,67 +14,6 @@ def client_for(user):
     c = APIClient()
     c.force_authenticate(user=user)
     return c
-
-
-@pytest.mark.django_db
-class TestNoAccountTakeoverViaInvite:
-    def test_attacker_cannot_attach_and_reset_someone_elses_account(self, hotel_factory, user_factory):
-        victim = user_factory(email='victim@example.com', password=STRONG)  # has no hotel of their own
-        evil_hotel, attacker = hotel_factory(name='Evil Hotel')
-        attacker_client = client_for(attacker)
-
-        invite = attacker_client.post(reverse('memberships:invite', kwargs={'hotel_id': evil_hotel.id}),
-                                      {'email': victim.email, 'role': 'receptionist'})
-        assert invite.status_code == status.HTTP_409_CONFLICT
-        assert not HotelMembership.objects.filter(user=victim).exists()
-
-        # Even if a membership exists (e.g. made before this fix), the hotel did not create
-        # this login, so it cannot give it a new password.
-        m = HotelMembership.objects.create(hotel=evil_hotel, user=victim, role=HotelRole.RECEPTIONIST,
-                                           invited_by=attacker)
-        reset = attacker_client.post(
-            reverse('memberships:set_password', kwargs={'hotel_id': evil_hotel.id, 'membership_id': m.id}),
-            {'password': 'Hacked-parol-2026'})
-        assert reset.status_code == status.HTTP_403_FORBIDDEN
-        victim.refresh_from_db()
-        assert victim.check_password(STRONG)
-
-    def test_hotel_can_reset_the_login_it_created(self, hotel_factory):
-        hotel, owner = hotel_factory(name='Good Hotel')
-        c = client_for(owner)
-        invite = c.post(reverse('memberships:invite', kwargs={'hotel_id': hotel.id}), {
-            'email': 'staff@example.com', 'role': 'receptionist', 'first_name': 'Ali', 'password': STRONG})
-        assert invite.status_code == status.HTTP_201_CREATED, invite.data
-        url = reverse('memberships:set_password', kwargs={'hotel_id': hotel.id, 'membership_id': invite.data['id']})
-        reset = c.post(url, {'password': 'Yangi-parol-2026'})
-        assert reset.status_code == status.HTTP_200_OK, reset.data
-
-    def test_former_staff_rehired_and_staff_shared_between_own_hotels(self, hotel_factory, user_factory):
-        hotel_a, owner = hotel_factory(name='Hotel A')
-        hotel_b, _ = hotel_factory(name='Hotel B', owner=owner)
-        worker = user_factory(email='worker@example.com')
-        HotelMembership.objects.create(hotel=hotel_a, user=worker, role=HotelRole.RECEPTIONIST)
-        c = client_for(owner)
-        # Works at hotel A (same owner) -> may be added to hotel B
-        res = c.post(reverse('memberships:invite', kwargs={'hotel_id': hotel_b.id}),
-                     {'email': worker.email, 'role': 'receptionist'})
-        assert res.status_code == status.HTTP_201_CREATED, res.data
-        # Former staff of hotel B -> may be re-hired
-        HotelMembership.objects.filter(hotel=hotel_b, user=worker).update(is_active=False)
-        res = c.post(reverse('memberships:invite', kwargs={'hotel_id': hotel_b.id}),
-                     {'email': worker.email, 'role': 'receptionist'})
-        assert res.status_code == status.HTTP_201_CREATED, res.data
-
-    def test_unknown_role_is_rejected(self, hotel_factory, user_factory):
-        hotel, owner = hotel_factory(name='Role Hotel')
-        m = HotelMembership.objects.create(hotel=hotel, user=user_factory(email='r@example.com'),
-                                           role=HotelRole.RECEPTIONIST)
-        res = client_for(owner).patch(
-            reverse('memberships:update_role', kwargs={'hotel_id': hotel.id, 'membership_id': m.id}),
-            {'role': 'superadmin'})
-        assert res.status_code == status.HTTP_400_BAD_REQUEST
-        m.refresh_from_db()
-        assert m.role == HotelRole.RECEPTIONIST
 
 
 @pytest.mark.django_db

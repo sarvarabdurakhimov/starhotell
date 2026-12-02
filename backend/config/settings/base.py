@@ -57,7 +57,6 @@ LOCAL_APPS = [
     'apps.bookings',
     'apps.payments',
     'apps.housekeeping',
-    'apps.notifications',
     'apps.reports',
     'apps.telegram_bot',
     'apps.assistant',

@@ -77,7 +77,7 @@ type Tab = "open" | "delivered" | "cancelled" | "requests" | "menu";
 export default function OrdersPage() {
   const { hotelId, role, staffRole } = usePanel();
   const qc = useQueryClient();
-  const canEditMenu = role === "owner" || role === "manager";
+  const canEditMenu = role === "manager";
   const canHandle = canEditMenu || staffRole === "receptionist" || staffRole === "housekeeping";
   const [tab, setTab] = useState<Tab>("open");
   const [error, setError] = useState<string | null>(null);

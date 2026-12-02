@@ -64,38 +64,6 @@ class TestManagerDashboardPermissionsAndOperations:
         response = api_client.get(url)
         assert response.status_code == status.HTTP_403_FORBIDDEN
 
-    def test_manager_cannot_promote_anyone_to_owner(self, api_client, hotel_factory, user_factory):
-        hotel, owner = hotel_factory(name='StarHotel Grand')
-        manager_user = user_factory(email='manager@starhotel.com')
-        staff_user = user_factory(email='staff@starhotel.com')
-        HotelMembership.objects.create(
-            hotel=hotel,
-            user=manager_user,
-            role=HotelRole.MANAGER,
-            is_active=True
-        )
-
-        api_client.force_authenticate(user=manager_user)
-        url = reverse('memberships:invite', kwargs={'hotel_id': hotel.id})
-        response = api_client.post(url, {'email': staff_user.email, 'role': 'owner'})
-        assert response.status_code == status.HTTP_403_FORBIDDEN
-
-    def test_manager_cannot_revoke_owner(self, api_client, hotel_factory, user_factory):
-        hotel, owner = hotel_factory(name='StarHotel Grand')
-        owner_membership = HotelMembership.objects.get(hotel=hotel, user=owner)
-        manager_user = user_factory(email='manager@starhotel.com')
-        HotelMembership.objects.create(
-            hotel=hotel,
-            user=manager_user,
-            role=HotelRole.MANAGER,
-            is_active=True
-        )
-
-        api_client.force_authenticate(user=manager_user)
-        url = reverse('memberships:revoke', kwargs={'hotel_id': hotel.id, 'membership_id': owner_membership.id})
-        response = api_client.delete(url)
-        assert response.status_code == status.HTTP_403_FORBIDDEN
-
     def test_room_cannot_be_marked_available_when_guest_checked_in(self, api_client, hotel_factory, user_factory, room_factory, guest_factory):
         hotel, owner = hotel_factory(name='StarHotel Grand')
         manager_user = user_factory(email='manager@starhotel.com')

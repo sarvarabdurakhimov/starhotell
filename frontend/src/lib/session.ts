@@ -47,8 +47,8 @@ export const STAFF_PAGES: Record<string, string[]> = {
 
 // Panel sub-pages each role has (matches the folders under app/boshliq and app/meneger).
 const ROLE_PAGES: Record<PanelRole, string[]> = {
-  owner: ["rooms", "bookings", "guests", "reviews", "reports"],
-  manager: ["rooms", "bookings", "housekeeping", "guests", "reviews", "reports", "orders"],
+  owner: ["calendar", "rooms", "bookings", "guests", "reviews", "reports"],
+  manager: ["calendar", "rooms", "bookings", "housekeeping", "guests", "reviews", "reports", "orders"],
   staff: ["calendar", "bookings", "rooms", "guests", "housekeeping", "orders"],
 };
 
