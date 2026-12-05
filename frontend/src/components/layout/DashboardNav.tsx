@@ -3,13 +3,15 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { IconLogout } from "@tabler/icons-react";
+import { IconLock, IconLogout } from "@tabler/icons-react";
 import { apiClient } from "@/lib/api/client";
+import { ChangePasswordModal } from "./ChangePasswordModal";
 import { clearSession, getSession, ROLE_BASE, ROLE_LABEL, Session, STAFF_ROLE_LABEL } from "@/lib/session";
 
 export function DashboardNav({ user }: { user?: any }) {
   const router = useRouter();
   const [session, setSessionState] = useState<Session | null>(null);
+  const [changingPassword, setChangingPassword] = useState(false);
 
   // Login bo'lmagan bo'lsa — /login. Rol tekshiruvi /boshliq va /meneger layout'ida (serverda).
   useEffect(() => {
@@ -67,6 +69,15 @@ export function DashboardNav({ user }: { user?: any }) {
             </div>
 
             <button
+              onClick={() => setChangingPassword(true)}
+              title="Parolni o'zgartirish"
+              aria-label="Parolni o'zgartirish"
+              className="text-stone-400 hover:text-stone-900 p-1.5 rounded hover:bg-stone-100 transition"
+            >
+              <IconLock className="w-4 h-4" />
+            </button>
+
+            <button
               onClick={handleLogout}
               title="Chiqish"
               className="text-stone-400 hover:text-stone-900 p-1.5 rounded hover:bg-stone-100 transition"
@@ -76,6 +87,7 @@ export function DashboardNav({ user }: { user?: any }) {
           </div>
         </div>
       )}
+      {changingPassword && <ChangePasswordModal onClose={() => setChangingPassword(false)} />}
     </header>
   );
 }

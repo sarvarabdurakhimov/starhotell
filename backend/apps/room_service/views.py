@@ -163,6 +163,18 @@ class RequestListView(APIView):
         return Response([request_data(r) for r in qs[:200]])
 
 
+class PendingCountView(APIView):
+    """GET /api/v1/room-service/hotels/{hotel_id}/pending/: orders and guest requests nobody has taken yet
+    (the number on the panel's "Buyurtmalar" menu item)."""
+    permission_classes = [HotelRoleAccess]
+    read_roles = ORDER_READERS
+
+    def get(self, request, hotel_id):
+        orders = ServiceOrder.objects.filter(hotel_id=hotel_id, status=OrderStatus.NEW).count()
+        requests_ = GuestRequest.objects.filter(hotel_id=hotel_id, status=RequestStatus.NEW).count()
+        return Response({'orders': orders, 'requests': requests_, 'total': orders + requests_})
+
+
 class RequestDetailView(APIView):
     """PATCH /api/v1/room-service/hotels/{hotel_id}/requests/{pk}/ with {"status": "accepted"|"done"|"cancelled"}"""
     permission_classes = [HotelRoleAccess]

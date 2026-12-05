@@ -139,6 +139,18 @@ class TestStaffHandling:
         assert api_client.patch(purl('order', ctx, pk=order_id), {'status': 'cancelled'},
                                 format='json').status_code == 400
 
+    def test_menu_badge_counts_new_orders_until_taken(self, api_client, hotel_with_guest):
+        ctx = hotel_with_guest
+        order_id = self._order(api_client, ctx)
+        api_client.credentials()
+        api_client.force_authenticate(user=ctx['staff'][HotelRole.RECEPTIONIST])
+        assert api_client.get(purl('pending', ctx)).data == {'orders': 1, 'requests': 0, 'total': 1}
+        api_client.patch(purl('order', ctx, pk=order_id), {'status': OrderStatus.ACCEPTED}, format='json')
+        assert api_client.get(purl('pending', ctx)).data['total'] == 0
+        # not logged in: no count
+        api_client.force_authenticate(user=None)
+        assert api_client.get(purl('pending', ctx)).status_code == 401
+
     def test_auditor_can_look_but_not_handle(self, api_client, hotel_with_guest):
         ctx = hotel_with_guest
         order_id = self._order(api_client, ctx)

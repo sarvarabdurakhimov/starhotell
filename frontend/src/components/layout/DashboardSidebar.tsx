@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
+import { useQuery } from "@tanstack/react-query";
 import {
   IconAddressBook,
   IconArrowLeft,
@@ -15,12 +17,74 @@ import {
   IconUsers,
   IconToolsKitchen2,
 } from "@tabler/icons-react";
+import { apiClient } from "@/lib/api/client";
 import { usePanel } from "@/lib/panel-context";
 import { ROLE_LABEL, STAFF_PAGES, STAFF_ROLE_LABEL } from "@/lib/session";
 
+// A short two-tone chime, made in the browser (no sound file). Browsers allow it once the page was clicked.
+function playChime() {
+  try {
+    const Ctx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    const ctx = new Ctx();
+    [880, 1175].forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      const start = ctx.currentTime + i * 0.18;
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.exponentialRampToValueAtTime(0.25, start + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.35);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(start);
+      osc.stop(start + 0.4);
+    });
+    setTimeout(() => ctx.close(), 1000);
+  } catch {
+    // no audio: the number on the menu is still there
+  }
+}
+
 export function DashboardSidebar() {
   const pathname = usePathname();
-  const { role, base, staffRole } = usePanel();
+  const { role, base, staffRole, hotelId } = usePanel();
+
+  // New room-service orders and guest requests nobody has taken yet: shown as a number on "Buyurtmalar"
+  const hasOrders = role === "manager" || (role === "staff" && (STAFF_PAGES[staffRole || ""] || []).includes("orders"));
+  const { data: pending } = useQuery({
+    queryKey: ["orders-pending", hotelId],
+    enabled: hasOrders && !!hotelId,
+    refetchInterval: 15000,
+    refetchIntervalInBackground: true,
+    queryFn: async () =>
+      (await apiClient.get<{ total: number }>(`/room-service/hotels/${hotelId}/pending/`)).data,
+  });
+  // Telegram booking requests and cancellation asks waiting for the owner / manager
+  const canApprove = role === "owner" || role === "manager";
+  const { data: waiting } = useQuery({
+    queryKey: ["bookings-waiting", hotelId],
+    enabled: canApprove && !!hotelId,
+    refetchInterval: 15000,
+    refetchIntervalInBackground: true,
+    queryFn: async () =>
+      (await apiClient.get<{ total: number }>(`/bookings/hotels/${hotelId}/bookings/waiting/`)).data,
+  });
+  const badges: Record<string, number> = {
+    [`${base}/orders`]: pending?.total || 0,
+    [`${base}/bookings`]: waiting?.total || 0,
+  };
+
+  // Chime when something new arrives (not on the first load, and not when a number goes down)
+  const ordersNow = pending?.total;
+  const bookingsNow = waiting?.total;
+  const last = useRef<{ orders?: number; bookings?: number }>({});
+  useEffect(() => {
+    const prev = last.current;
+    const grew =
+      (ordersNow !== undefined && prev.orders !== undefined && ordersNow > prev.orders) ||
+      (bookingsNow !== undefined && prev.bookings !== undefined && bookingsNow > prev.bookings);
+    if (grew) playChime();
+    last.current = { orders: ordersNow ?? prev.orders, bookings: bookingsNow ?? prev.bookings };
+  }, [ordersNow, bookingsNow]);
 
   // Staff panel: only the pages this hotel role works with
   const STAFF_LINKS: Record<string, { label: string; icon: typeof IconBed }> = {
@@ -80,6 +144,14 @@ export function DashboardSidebar() {
             >
               <Icon className={`w-4 h-4 ${isActive ? "text-amber-400" : "text-stone-500"}`} />
               <span>{link.label}</span>
+              {badges[link.href] > 0 && (
+                <span
+                  title={link.href.endsWith("/bookings") ? "Javob kutayotgan bronlar" : "Yangi buyurtmalar"}
+                  className="ml-auto min-w-5 h-5 px-1.5 rounded-full bg-rose-600 text-white text-[11px] font-bold leading-5 text-center animate-pulse"
+                >
+                  {badges[link.href] > 99 ? "99+" : badges[link.href]}
+                </span>
+              )}
             </Link>
           );
         })}

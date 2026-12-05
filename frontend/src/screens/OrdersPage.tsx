@@ -99,6 +99,7 @@ export default function OrdersPage() {
     onSuccess: () => {
       setError(null);
       qc.invalidateQueries({ queryKey: ["guest-requests", hotelId] });
+      qc.invalidateQueries({ queryKey: ["orders-pending", hotelId] });
     },
     onError: (e: unknown) => setError(apiError(e)),
   });
@@ -122,6 +123,7 @@ export default function OrdersPage() {
     setError(null);
     qc.invalidateQueries({ queryKey: ["service-orders", hotelId] });
     qc.invalidateQueries({ queryKey: ["service-items", hotelId] });
+    qc.invalidateQueries({ queryKey: ["orders-pending", hotelId] });
   };
   const onError = (e: unknown) => setError(apiError(e));
 

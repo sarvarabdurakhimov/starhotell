@@ -32,7 +32,7 @@ class ExpenseSerializer(serializers.ModelSerializer):
             'reversal_reason',
             'created_at',
         ]
-        read_only_fields = ['hotel', 'recorded_by', 'approved_by', 'reversed_by', 'created_at']
+        read_only_fields = ['hotel', 'status', 'recorded_by', 'approved_by', 'reversal_reason', 'created_at']
 
 
 class ExpenseListCreateView(generics.ListCreateAPIView):
@@ -50,7 +50,7 @@ class ExpenseListCreateView(generics.ListCreateAPIView):
         category = self.request.query_params.get('category')
         if category:
             qs = qs.filter(category=category)
-        return qs.select_related('recorded_by')
+        return qs.select_related('recorded_by').order_by('-expense_date', '-id')
 
     def perform_create(self, serializer):
         hotel_id = self.kwargs['hotel_id']

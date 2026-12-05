@@ -44,7 +44,7 @@ export default function BookingsPage() {
   });
 
   const refresh = () =>
-    ["bookings", "booking-calendar", "rooms", "room-overview", "manager-operations"].forEach((k) =>
+    ["bookings", "booking-calendar", "rooms", "room-overview", "manager-operations", "bookings-waiting"].forEach((k) =>
       queryClient.invalidateQueries({ queryKey: [k, hotelId] })
     );
 

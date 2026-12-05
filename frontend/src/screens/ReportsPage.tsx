@@ -6,6 +6,7 @@ import { useQuery } from "@tanstack/react-query";
 import { apiClient } from "@/lib/api/client";
 import { BOOKING_STATUS, CURRENCY_LABEL, somNumber } from "@/lib/api/helpers";
 import type { Hotel } from "@/types";
+import { ExpensesSection } from "@/components/reports/ExpensesSection";
 import {
   IconCalendar,
   IconChartBar,
@@ -157,6 +158,8 @@ export default function ReportsPage() {
           </div>
         </div>
       </div>
+
+      <ExpensesSection />
     </div>
   );
 }

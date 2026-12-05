@@ -302,3 +302,17 @@ class BookingRejectView(APIView):
         reject(booking, request.user, (request.data.get('reason') or '').strip()[:500])
         booking.refresh_from_db()
         return Response(BookingSerializer(booking).data)
+
+
+class BookingWaitingCountView(APIView):
+    """GET /api/v1/bookings/hotels/{hotel_id}/bookings/waiting/: Telegram requests and cancellation asks
+    the manager still has to decide (the number on the panel's "Bronlar" menu item)."""
+    permission_classes = [IsHotelManager]
+
+    def get(self, request, hotel_id):
+        mine = Booking.objects.filter(hotel_id=hotel_id)
+        requests_ = mine.filter(source='telegram', status=BookingStatus.PENDING, approved_at__isnull=True,
+                                cancel_requested_at__isnull=True).count()
+        cancellations = mine.filter(cancel_requested_at__isnull=False,
+                                    status__in=[BookingStatus.PENDING, BookingStatus.CONFIRMED]).count()
+        return Response({'requests': requests_, 'cancellations': cancellations, 'total': requests_ + cancellations})

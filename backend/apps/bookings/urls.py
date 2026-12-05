@@ -6,6 +6,7 @@ app_name = 'bookings'
 urlpatterns = [
     path('hotels/<int:hotel_id>/bookings/', views.BookingListCreateView.as_view(), name='list_create'),
     path('hotels/<int:hotel_id>/calendar/', views.BookingCalendarView.as_view(), name='calendar'),
+    path('hotels/<int:hotel_id>/bookings/waiting/', views.BookingWaitingCountView.as_view(), name='waiting'),
     path('hotels/<int:hotel_id>/bookings/<int:pk>/', views.BookingDetailView.as_view(), name='detail'),
     path('hotels/<int:hotel_id>/bookings/<int:pk>/check-in/', views.BookingCheckInView.as_view(), name='check_in'),
     path('hotels/<int:hotel_id>/bookings/<int:pk>/check-out/', views.BookingCheckOutView.as_view(), name='check_out'),
