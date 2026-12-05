@@ -7,7 +7,16 @@ from django.conf import settings
 from apps.common.models import TimestampedModel
 from apps.organizations.models import Organization
 
-TIMEZONE_CHOICES = [(tz, tz) for tz in sorted(zoneinfo.available_timezones())]
+from django.core.exceptions import ValidationError
+
+
+def validate_timezone(value):
+    """Any IANA name this machine knows (e.g. Asia/Tashkent).
+
+    Checked here and not with `choices`: the list of names comes from the OS / tzdata package and differs
+    between machines, so `choices` made makemigrations ask for a new migration on every server."""
+    if value not in zoneinfo.available_timezones():
+        raise ValidationError("Noma'lum vaqt mintaqasi: %(value)s", params={'value': value})
 
 
 class Hotel(TimestampedModel):
@@ -30,7 +39,7 @@ class Hotel(TimestampedModel):
     state_province = models.CharField(max_length=100, blank=True)
     postal_code = models.CharField(max_length=20, blank=True)
     country = models.CharField(max_length=100, default='Uzbekistan')
-    timezone = models.CharField(max_length=64, default='Asia/Tashkent', choices=TIMEZONE_CHOICES)
+    timezone = models.CharField(max_length=64, default='Asia/Tashkent', validators=[validate_timezone])
     currency = models.CharField(max_length=3, default=CURRENCY, choices=CURRENCY_CHOICES, editable=False)  # always so'm
     locale = models.CharField(max_length=10, default='en-US')
     is_active = models.BooleanField(default=True, db_index=True)

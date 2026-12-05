@@ -583,8 +583,11 @@ def daily_report_text(hotel, today: date) -> str:
         tz = ZoneInfo(hotel.timezone)
     except Exception:
         pass
+    # "Today" is the hotel's local day (00:00-24:00 Tashkent), not the UTC date the database stores
+    start = timezone.make_aware(datetime.combine(today, dtime.min), tz)
+    end = start + timedelta(days=1)
     revenue = Payment.objects.filter(
-        hotel_id=hotel.id, status__in=PAID_STATUSES, created_at__date=today,
+        hotel_id=hotel.id, status__in=PAID_STATUSES, created_at__gte=start, created_at__lt=end,
     ).aggregate(s=Sum('amount'))['s'] or Decimal('0')
     total_rooms = Room.objects.filter(hotel_id=hotel.id).count()
     occupied = Booking.objects.filter(hotel_id=hotel.id, status=BookingStatus.CHECKED_IN).count()
@@ -593,9 +596,7 @@ def daily_report_text(hotel, today: date) -> str:
     arriving = Booking.objects.filter(hotel_id=hotel.id, check_in=tomorrow,
                                       status__in=[BookingStatus.PENDING, BookingStatus.CONFIRMED]).count()
     leaving = Booking.objects.filter(hotel_id=hotel.id, check_out=tomorrow, status=BookingStatus.CHECKED_IN).count()
-    start = timezone.make_aware(datetime.combine(today, dtime.min), tz)
-    new = Booking.objects.filter(hotel_id=hotel.id, created_at__gte=start,
-                                 created_at__lt=start + timedelta(days=1)).count()
+    new = Booking.objects.filter(hotel_id=hotel.id, created_at__gte=start, created_at__lt=end).count()
     return (
         f"<b>{html.escape(hotel.name)}: kunlik hisobot</b> ({fmt_date(today)})\n\n"
         f"Bugungi tushum: <b>{som(revenue)}</b>\n"
