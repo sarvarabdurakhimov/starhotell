@@ -6,9 +6,11 @@ import {
   IconCheck,
   IconCircleCheck,
 } from "@tabler/icons-react";
+import { TariffModal, type PlanKey } from "@/components/landing/TariffModal";
 
 export default function HomePage() {
   const [activeStep, setActiveStep] = useState(0);
+  const [plan, setPlan] = useState<PlanKey | null>(null);
 
   const steps = [
     {
@@ -267,12 +269,13 @@ export default function HomePage() {
                 <li className="flex items-center gap-2"><IconCheck className="w-3.5 h-3.5 shrink-0 text-amber-500" /> Xonalar va tozalash nazorati</li>
               </ul>
             </div>
-            <Link
-              href="/hotels/1"
-              className="flex items-center justify-center gap-1.5 py-2 text-xs font-bold bg-stone-100 hover:bg-stone-200 text-stone-900 rounded border border-stone-300 transition"
+            <button
+              type="button"
+              onClick={() => setPlan("small")}
+              className="w-full flex items-center justify-center gap-1.5 py-2 text-xs font-bold bg-stone-100 hover:bg-stone-200 text-stone-900 rounded border border-stone-300 transition"
             >
               Tanlash
-            </Link>
+            </button>
           </div>
 
           {/* O'rta */}
@@ -297,12 +300,13 @@ export default function HomePage() {
                 <li className="flex items-center gap-2"><IconCheck className="w-3.5 h-3.5 shrink-0 text-amber-500" /> SMS xabarnomalar</li>
               </ul>
             </div>
-            <Link
-              href="/hotels/1"
-              className="flex items-center justify-center gap-1.5 py-2 text-xs font-bold bg-amber-400 hover:bg-amber-300 text-stone-950 rounded transition"
+            <button
+              type="button"
+              onClick={() => setPlan("standard")}
+              className="w-full flex items-center justify-center gap-1.5 py-2 text-xs font-bold bg-amber-400 hover:bg-amber-300 text-stone-950 rounded transition"
             >
               Tanlash
-            </Link>
+            </button>
           </div>
 
           {/* Katta */}
@@ -323,15 +327,18 @@ export default function HomePage() {
                 <li className="flex items-center gap-2"><IconCheck className="w-3.5 h-3.5 shrink-0 text-amber-500" /> 24/7 yordam</li>
               </ul>
             </div>
-            <Link
-              href="/hotels/1"
-              className="flex items-center justify-center gap-1.5 py-2 text-xs font-bold bg-stone-100 hover:bg-stone-200 text-stone-900 rounded border border-stone-300 transition"
+            <button
+              type="button"
+              onClick={() => setPlan("network")}
+              className="w-full flex items-center justify-center gap-1.5 py-2 text-xs font-bold bg-stone-100 hover:bg-stone-200 text-stone-900 rounded border border-stone-300 transition"
             >
               Tanlash
-            </Link>
+            </button>
           </div>
         </div>
       </section>
+
+      {plan && <TariffModal plan={plan} onClose={() => setPlan(null)} />}
 
       {/* 6. Footer */}
       <footer className="bg-stone-900 text-stone-400 py-8 px-6 border-t border-stone-800 text-xs">

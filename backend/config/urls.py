@@ -23,6 +23,7 @@ urlpatterns = [
         path('hotels/', include('apps.hotels.urls', namespace='hotels')),
         path('memberships/', include('apps.memberships.urls', namespace='memberships')),
         path('rooms/', include('apps.rooms.urls', namespace='rooms')),
+        path('sales/', include('apps.sales.urls', namespace='sales')),
         path('guests/', include('apps.guests.urls', namespace='guests')),
         path('bookings/', include('apps.bookings.urls', namespace='bookings')),
         path('payments/', include('apps.payments.urls', namespace='payments')),

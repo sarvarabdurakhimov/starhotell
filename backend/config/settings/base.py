@@ -61,6 +61,7 @@ LOCAL_APPS = [
     'apps.telegram_bot',
     'apps.assistant',
     'apps.room_service',
+    'apps.sales',
 ]
 
 INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS
@@ -178,6 +179,7 @@ REST_FRAMEWORK = {
         'user': '200/minute',
         'auth': '10/minute',
         'telegram_webapp': '120/minute',
+        'sales': '10/hour',  # landing page tariff requests
     },
 }
 
@@ -342,3 +344,7 @@ PUBLIC_API_URL = env('PUBLIC_API_URL', default='').rstrip('/')
 # Public https address of the frontend that serves the Telegram Mini App (/tg/<bot id>).
 # Defaults to FRONTEND_URL; Telegram only opens https pages, so with http the bot shows no app button.
 TELEGRAM_WEBAPP_URL = env('TELEGRAM_WEBAPP_URL', default='').rstrip('/')
+
+# Landing page tariff requests go to this Telegram chat (StarHotel team). Empty = only saved (see /admin/).
+SALES_TELEGRAM_BOT_TOKEN = env('SALES_TELEGRAM_BOT_TOKEN', default='')
+SALES_TELEGRAM_CHAT_ID = env('SALES_TELEGRAM_CHAT_ID', default='')
