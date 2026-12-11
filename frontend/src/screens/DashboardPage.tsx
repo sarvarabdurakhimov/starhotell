@@ -6,7 +6,7 @@ import { usePanel } from "@/lib/panel-context";
 import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
 import { apiClient } from "@/lib/api/client";
-import { CURRENCY_LABEL, money, somNumber } from "@/lib/api/helpers";
+import { CURRENCY_LABEL, money, somNumber, localDate } from "@/lib/api/helpers";
 import { Hotel, ExecutiveReportData } from "@/types";
 import { ManagerOperationsDashboard } from "@/components/manager/ManagerOperationsDashboard";
 import {
@@ -38,9 +38,9 @@ export default function HotelDashboardPage() {
   const [customStart, setCustomStart] = useState<string>(() => {
     const d = new Date();
     d.setDate(1);
-    return d.toISOString().split("T")[0];
+    return localDate(d);
   });
-  const [customEnd, setCustomEnd] = useState<string>(() => new Date().toISOString().split("T")[0]);
+  const [customEnd, setCustomEnd] = useState<string>(() => localDate());
 
 
   // 1. Fetch Hotel Information

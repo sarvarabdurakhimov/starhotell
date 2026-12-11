@@ -137,7 +137,7 @@ AUTH_PASSWORD_VALIDATORS = [
 # the password validators do not, so locale/build_uz.py supplies those messages.
 LANGUAGE_CODE = 'uz'
 LOCALE_PATHS = [BASE_DIR / 'locale']
-TIME_ZONE = 'UTC'
+TIME_ZONE = 'Asia/Tashkent'  # all hotels are in Uzbekistan; stored times stay UTC (USE_TZ)
 USE_I18N = True
 USE_TZ = True
 

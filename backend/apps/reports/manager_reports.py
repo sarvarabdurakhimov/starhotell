@@ -1,10 +1,12 @@
 """Manager Daily Operations Reporting View — real-time operational oversight for Hotel Managers."""
-from datetime import date
+from datetime import timedelta
 from decimal import Decimal
+from django.utils import timezone
 from django.db.models import Sum, Count
 from rest_framework.views import APIView
 from rest_framework.response import Response
 
+from apps.common.money import som
 from apps.common.permissions import IsHotelManager
 from apps.bookings.models import Booking, BookingStatus
 from apps.rooms.models import Room, RoomStatus
@@ -27,11 +29,18 @@ class ManagerOperationsDashboardView(APIView):
     permission_classes = [IsHotelManager]
 
     def get(self, request, hotel_id):
-        today = date.today()
+        today = timezone.localdate()
         filter_type = request.query_params.get('filter', 'today')
-
-        # TODO: filter_type (today / last_7_days / this_month) javobda qaytadi, lekin raqamlarga hali ta'sir
-        # qilmaydi: avval davr (range_start/range_end) hisoblanib, hech qayerda ishlatilmasdi (flake8 F841).
+        # The period picks which arrivals / departures are listed; the house's current state
+        # (rooms, cleaning, balances) is always "now".
+        if filter_type == 'last_7_days':
+            range_start, range_end = today - timedelta(days=6), today
+        elif filter_type == 'this_month':
+            range_start = today.replace(day=1)
+            range_end = (range_start + timedelta(days=32)).replace(day=1) - timedelta(days=1)
+        else:
+            filter_type, range_start, range_end = 'today', today, today
+        list_limit = 10 if filter_type == 'today' else 100
 
         # 1. Room Inventory Breakdown
         total_rooms = Room.objects.filter(hotel_id=hotel_id).count()
@@ -56,18 +65,22 @@ class ManagerOperationsDashboardView(APIView):
         # 2. Arrivals & Departures
         arrivals_qs = Booking.objects.filter(
             hotel_id=hotel_id,
-            check_in=today,
-            status__in=[BookingStatus.CONFIRMED, BookingStatus.PENDING, BookingStatus.CHECKED_IN]
-        ).select_related('guest', 'room', 'room__room_type')
+            check_in__range=(range_start, range_end),
+            status__in=[BookingStatus.CONFIRMED, BookingStatus.PENDING, BookingStatus.CHECKED_IN,
+                        BookingStatus.CHECKED_OUT],
+        ).select_related('guest', 'room', 'room__room_type').order_by('check_in', 'id')
 
         today_arrivals_count = arrivals_qs.count()
         pending_check_ins = arrivals_qs.filter(status__in=[BookingStatus.CONFIRMED, BookingStatus.PENDING]).count()
+        # the alert below is about today's guests still to arrive, whatever the period
+        arriving_today = arrivals_qs.filter(
+            check_in=today, status__in=[BookingStatus.CONFIRMED, BookingStatus.PENDING]).count()
 
         departures_qs = Booking.objects.filter(
             hotel_id=hotel_id,
-            check_out=today,
+            check_out__range=(range_start, range_end),
             status__in=[BookingStatus.CHECKED_IN, BookingStatus.CHECKED_OUT]
-        ).select_related('guest', 'room', 'room__room_type')
+        ).select_related('guest', 'room', 'room__room_type').order_by('check_out', 'id')
 
         today_departures_count = departures_qs.count()
         pending_check_outs = departures_qs.filter(status=BookingStatus.CHECKED_IN).count()
@@ -103,11 +116,11 @@ class ManagerOperationsDashboardView(APIView):
 
         # 5. Operational Alerts Generation
         alerts = []
-        if pending_check_ins > 0:
+        if arriving_today > 0:
             alerts.append({
                 'id': 'alert-arrivals',
                 'type': 'info',
-                'title': f"{pending_check_ins} ta mehmon kelishi kutilmoqda",
+                'title': f"{arriving_today} ta mehmon kelishi kutilmoqda",
                 'message': "Bugun kelishi rejalashtirilgan mehmonlarning xonalarini tayyor holatga keltiring.",
                 'link': f"/hotels/{hotel_id}/bookings?filter=confirmed"
             })
@@ -134,7 +147,7 @@ class ManagerOperationsDashboardView(APIView):
             alerts.append({
                 'id': 'alert-payments',
                 'type': 'warning',
-                'title': f"${pending_balance:,.2f} to'lov kutilmoqda",
+                'title': f"{som(pending_balance)} to'lov kutilmoqda",
                 'message': "Qabulxonada ro'yxatdan o'tayotgan mehmonlar to'lovlarini tekshiring.",
                 'link': f"/hotels/{hotel_id}/bookings"
             })
@@ -154,7 +167,7 @@ class ManagerOperationsDashboardView(APIView):
                 'total_amount': str(b.total_amount),
                 'special_requests': b.special_requests,
             }
-            for b in arrivals_qs[:10]
+            for b in arrivals_qs[:list_limit]
         ]
 
         departures_data = [
@@ -170,7 +183,7 @@ class ManagerOperationsDashboardView(APIView):
                 'status': b.status,
                 'total_amount': str(b.total_amount),
             }
-            for b in departures_qs[:10]
+            for b in departures_qs[:list_limit]
         ]
 
         # 7. Active Staff on Duty

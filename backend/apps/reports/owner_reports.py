@@ -5,6 +5,7 @@ from decimal import Decimal
 
 from apps.common.money import som
 from apps.payments.refunds import PAID_STATUSES
+from django.utils import timezone
 from django.db.models import Sum
 from django.http import HttpResponse
 from rest_framework.views import APIView
@@ -24,7 +25,7 @@ def parse_date_range(request):
     start_date: YYYY-MM-DD
     end_date: YYYY-MM-DD
     """
-    today = date.today()
+    today = timezone.localdate()
     filter_type = request.query_params.get('filter', 'this_month')
 
     if filter_type == 'today':
@@ -69,7 +70,7 @@ class OwnerExecutiveDashboardView(APIView):
     permission_classes = [IsHotelOwner]
 
     def get(self, request, hotel_id):
-        today = date.today()
+        today = timezone.localdate()
         start_date, end_date, filter_type = parse_date_range(request)
 
         # 1. Rooms inventory & real-time occupancy

@@ -58,3 +58,10 @@ export function somNumber(value: string | number | null | undefined): string {
 export function money(value: string | number | null | undefined, _currency?: string): string {
   return `${somNumber(value)} ${CURRENCY_LABEL}`;
 }
+
+// "YYYY-MM-DD" of the user's own calendar day. toISOString() would give the UTC day,
+// which in Tashkent (UTC+5) is still yesterday until 05:00.
+export function localDate(d: Date = new Date()): string {
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}

@@ -6,7 +6,7 @@ import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { IconPlus } from "@tabler/icons-react";
 import { apiClient } from "@/lib/api/client";
-import { apiError, asList, money } from "@/lib/api/helpers";
+import { apiError, asList, money, localDate } from "@/lib/api/helpers";
 import { usePanel } from "@/lib/panel-context";
 import type { PaginatedResponse } from "@/types";
 
@@ -43,7 +43,7 @@ const STATUS_STYLE: Record<Expense["status"], string> = {
   reversed: "bg-stone-100 text-stone-500 border-stone-200 line-through",
 };
 
-const today = () => new Date().toISOString().split("T")[0];
+const today = () => localDate();
 const emptyForm = () => ({ category: "utilities", title: "", amount: "", expense_date: today(), description: "" });
 
 export function ExpensesSection() {

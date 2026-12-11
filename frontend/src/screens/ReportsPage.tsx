@@ -4,7 +4,7 @@ import { useState } from "react";
 import { usePanel } from "@/lib/panel-context";
 import { useQuery } from "@tanstack/react-query";
 import { apiClient } from "@/lib/api/client";
-import { BOOKING_STATUS, CURRENCY_LABEL, somNumber } from "@/lib/api/helpers";
+import { BOOKING_STATUS, CURRENCY_LABEL, somNumber, localDate } from "@/lib/api/helpers";
 import type { Hotel } from "@/types";
 import { ExpensesSection } from "@/components/reports/ExpensesSection";
 import { OccupancyChart } from "@/components/reports/OccupancyChart";
@@ -21,7 +21,7 @@ import {
 
 export default function ReportsPage() {
   const { hotelId } = usePanel();
-  const [selectedDate, setSelectedDate] = useState(() => new Date().toISOString().split("T")[0]);
+  const [selectedDate, setSelectedDate] = useState(() => localDate());
 
   const { data: occupancy, isLoading: isOccLoading } = useQuery({
     queryKey: ["occupancy-report", hotelId, selectedDate],

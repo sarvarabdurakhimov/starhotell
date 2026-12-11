@@ -1,5 +1,6 @@
 """Reporting and analytics views scoped strictly to the authorized hotel."""
 from datetime import date
+from django.utils import timezone
 from django.db.models import Sum, Count
 from rest_framework.views import APIView
 from rest_framework.response import Response
@@ -19,9 +20,9 @@ class OccupancyReportView(APIView):
             try:
                 target_date = date.fromisoformat(target_date_str)
             except ValueError:
-                target_date = date.today()
+                target_date = timezone.localdate()
         else:
-            target_date = date.today()
+            target_date = timezone.localdate()
 
         total_rooms = Room.objects.filter(hotel_id=hotel_id).count()
         occupied_rooms = Booking.objects.filter(
@@ -170,7 +171,9 @@ class RoomStatsView(APIView):
                 t[k] += stats[r.id][k]
         by_type = [row(name or '—', name, t['rooms'], t) for name, t in types.items()]
 
-        order = lambda x: (-x['bookings'], -x['nights'], x['name'])
+        def order(x):
+            return -x['bookings'], -x['nights'], x['name']
+
         return Response({
             'days': days, 'from': first.isoformat(), 'to': today.isoformat(),
             'rooms': sorted(by_room, key=order), 'room_types': sorted(by_type, key=order),

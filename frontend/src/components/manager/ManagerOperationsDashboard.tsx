@@ -238,11 +238,15 @@ export function ManagerOperationsDashboard({ hotelId, hotel }: Props) {
                           {money(b.total_amount)}
                         </td>
                         <td className="py-3 px-3 text-right">
-                          {b.status === sec.done ? (
+                          {b.status === sec.done || b.status === "checked_out" ? (
                             <IconCircleCheck className="w-4 h-4 text-emerald-600 inline" aria-label="Bajarildi" />
                           ) : (
                             <button
-                              disabled={stayAction.isPending || (sec.kind === "check-out" && b.status !== "checked_in")}
+                              disabled={
+                                stayAction.isPending ||
+                                (sec.kind === "check-out" && b.status !== "checked_in") ||
+                                (sec.kind === "check-in" && !!ops?.today && b.check_in > ops.today)
+                              }
                               onClick={() => stayAction.mutate({ id: b.id, kind: sec.kind })}
                               className="px-3 py-1 inline-flex items-center gap-1 bg-stone-900 hover:bg-stone-800 text-white font-bold rounded text-xs transition shadow-sm disabled:opacity-40"
                             >
