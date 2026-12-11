@@ -1,4 +1,7 @@
-"""Regression tests for the security review: login brute force, HTML in manager notifications, and cross-hotel references."""
+"""Regression tests for the security review.
+
+Login brute force, HTML in manager notifications, and cross-hotel references.
+"""
 import pytest
 from django.core.cache import cache
 

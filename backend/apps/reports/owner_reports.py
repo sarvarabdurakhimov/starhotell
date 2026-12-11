@@ -1,17 +1,16 @@
 """Executive financial & operational reports scoped strictly to the authorized hotel."""
 import csv
-from datetime import date, datetime, timedelta
+from datetime import date, timedelta
 from decimal import Decimal
 
 from apps.common.money import som
 from apps.payments.refunds import PAID_STATUSES
-from django.db.models import Sum, Count, Q
+from django.db.models import Sum
 from django.http import HttpResponse
-from rest_framework import status
 from rest_framework.views import APIView
 from rest_framework.response import Response
 
-from apps.common.permissions import IsHotelOwner, IsHotelManager
+from apps.common.permissions import IsHotelOwner
 from apps.bookings.models import Booking, BookingStatus
 from apps.rooms.models import Room, RoomStatus
 from apps.payments.models import Payment, PaymentStatus
@@ -169,7 +168,8 @@ class OwnerExecutiveDashboardView(APIView):
             alerts.append({
                 'type': 'warning',
                 'title': "To'lanmagan qarz ko'p",
-                'message': f"Hozirgi mehmonlarning to'lanmagan qarzi: {som(outstanding_balance)}. Qabulxonadagi to'lovlarni tekshiring."
+                'message': f"Hozirgi mehmonlarning to'lanmagan qarzi: {som(outstanding_balance)}. "
+                           f"Qabulxonadagi to'lovlarni tekshiring."
             })
 
         if occupancy_rate >= 90.0:
@@ -263,7 +263,8 @@ class FinancialReportExportView(APIView):
     def get(self, request, hotel_id):
         start_date, end_date, _ = parse_date_range(request)
         response = HttpResponse(content_type='text/csv')
-        response['Content-Disposition'] = f'attachment; filename="starhotel_moliya_hisoboti_{hotel_id}_{start_date}_{end_date}.csv"'
+        filename = f'starhotel_moliya_hisoboti_{hotel_id}_{start_date}_{end_date}.csv'
+        response['Content-Disposition'] = f'attachment; filename="{filename}"'
 
         writer = csv.writer(response)
         writer.writerow(['StarHotel moliyaviy hisoboti'])

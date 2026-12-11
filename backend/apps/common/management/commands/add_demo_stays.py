@@ -25,10 +25,12 @@ from apps.rooms.models import Room, RoomStatus
 # kind: "stay" = checked in now, "arrival" = confirmed, "past" = checked out
 STAYS = [
     ('102', 'Jasur', 'Toshmatov', '+998901112233', "O'zbekiston", False, -3, 0, 'stay', '1', ''),
-    ('203', 'Anna', 'Schmidt', '+4915123456789', 'Germaniya', False, -2, 0, 'stay', '0.5', "Iloji bo'lsa, kechroq chiqish"),
+    ('203', 'Anna', 'Schmidt', '+4915123456789', 'Germaniya', False, -2, 0, 'stay', '0.5',
+     "Iloji bo'lsa, kechroq chiqish"),
     ('301', 'Kenji', 'Tanaka', '+819012345678', 'Yaponiya', True, -1, 1, 'stay', '1', "Qo'shimcha yostiq"),
     ('303', 'Dilnoza', 'Rahimova', '+998935556677', "O'zbekiston", False, -4, 2, 'stay', '0', 'Bolalar karavoti'),
-    ('403', 'James', 'Carter', '+447700900123', 'Buyuk Britaniya', True, -2, 4, 'stay', '1', 'Ketishda aeroportga olib borish'),
+    ('403', 'James', 'Carter', '+447700900123', 'Buyuk Britaniya', True, -2, 4, 'stay', '1',
+     'Ketishda aeroportga olib borish'),
     ('205', 'Bobur', 'Aliyev', '+998977778899', "O'zbekiston", False, -5, 3, 'stay', '0.3', ''),
     ('102', 'Elena', 'Petrova', '+79161234567', 'Rossiya', False, 0, 3, 'arrival', '0', 'Taxminan 18:00 da keladi'),
     ('104', 'Sardor', 'Karimov', '+998991234567', "O'zbekiston", False, 0, 2, 'arrival', '0', ''),
