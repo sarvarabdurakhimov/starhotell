@@ -54,7 +54,8 @@ class TestExpenses:
         manager = user_factory(email='manager@expense.test')
         HotelMembership.objects.create(hotel=hotel, user=manager, role=HotelRole.MANAGER, is_active=True)
         url = reverse('payments:expense_list_create', kwargs={'hotel_id': hotel.id})
-        body = {'category': 'utilities', 'title': 'Elektr', 'amount': '450000', 'expense_date': date.today().isoformat()}
+        body = {'category': 'utilities', 'title': 'Elektr', 'amount': '450000',
+                'expense_date': date.today().isoformat()}
 
         assert client_for(owner).post(url, body).data['status'] == ExpenseStatus.APPROVED
         # a manager cannot mark their own entry approved
@@ -68,7 +69,8 @@ class TestExpenses:
 
         reverse_url = reverse('payments:expense_reverse', kwargs={'hotel_id': hotel.id, 'expense_id': pending.id})
         assert client_for(owner).post(reverse_url, {}).status_code == 400  # a reason is required
-        assert client_for(owner).post(reverse_url, {'reason': 'Xato kiritildi'}).data['status'] == ExpenseStatus.REVERSED
+        reversed_ = client_for(owner).post(reverse_url, {'reason': 'Xato kiritildi'})
+        assert reversed_.data['status'] == ExpenseStatus.REVERSED
         assert [e['title'] for e in client_for(owner).get(url).data['results']] == ['Elektr', 'Elektr']
 
     def test_change_password(self, user_factory):
@@ -76,6 +78,7 @@ class TestExpenses:
         url = reverse('users:change_password')
         c = client_for(user)
         assert c.post(url, {'current_password': 'notogri', 'new_password': 'Yangi-parol-2026'}).status_code == 400
-        assert c.post(url, {'current_password': 'Eski-parol-2026', 'new_password': 'Yangi-parol-2026'}).status_code == 200
+        ok = c.post(url, {'current_password': 'Eski-parol-2026', 'new_password': 'Yangi-parol-2026'})
+        assert ok.status_code == 200
         user.refresh_from_db()
         assert user.check_password('Yangi-parol-2026')

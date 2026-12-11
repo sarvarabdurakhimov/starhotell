@@ -43,7 +43,8 @@ def test_owner_sets_chat_and_keeps_token(hotel_factory, calls):
 def test_chatid_command_in_group(hotel_factory, calls):
     hotel, _ = hotel_factory(name='Chat Id Hotel')
     bot = BotConfig.objects.create(hotel=hotel, token='1:x', bot_username='g_bot')
-    handlers.on_message(bot, {'chat': {'id': -100555, 'type': 'supergroup'}, 'text': '/chatid@g_bot', 'from': {'id': 1}})
+    handlers.on_message(bot, {'chat': {'id': -100555, 'type': 'supergroup'}, 'text': '/chatid@g_bot',
+                              'from': {'id': 1}})
     assert calls and calls[0][0] == 'sendMessage' and '-100555' in calls[0][1]['text']
 
     calls.clear()
