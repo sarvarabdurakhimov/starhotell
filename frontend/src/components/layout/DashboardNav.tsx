@@ -3,8 +3,9 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { IconLock, IconLogout } from "@tabler/icons-react";
+import { IconBrandTelegram, IconLock, IconLogout } from "@tabler/icons-react";
 import { apiClient } from "@/lib/api/client";
+import { BotSettingsModal } from "./BotSettingsModal";
 import { ChangePasswordModal } from "./ChangePasswordModal";
 import { clearSession, getSession, ROLE_BASE, ROLE_LABEL, Session, STAFF_ROLE_LABEL } from "@/lib/session";
 
@@ -12,6 +13,7 @@ export function DashboardNav({ user }: { user?: any }) {
   const router = useRouter();
   const [session, setSessionState] = useState<Session | null>(null);
   const [changingPassword, setChangingPassword] = useState(false);
+  const [botSettings, setBotSettings] = useState(false);
 
   // Login bo'lmagan bo'lsa — /login. Rol tekshiruvi /boshliq va /meneger layout'ida (serverda).
   useEffect(() => {
@@ -68,6 +70,17 @@ export function DashboardNav({ user }: { user?: any }) {
               {session.name ? session.name[0] : "U"}
             </div>
 
+            {role === "owner" && !!session.hotelId && (
+              <button
+                onClick={() => setBotSettings(true)}
+                title="Telegram bot"
+                aria-label="Telegram bot"
+                className="text-stone-400 hover:text-sky-600 p-1.5 rounded hover:bg-stone-100 transition"
+              >
+                <IconBrandTelegram className="w-4 h-4" />
+              </button>
+            )}
+
             <button
               onClick={() => setChangingPassword(true)}
               title="Parolni o'zgartirish"
@@ -88,6 +101,7 @@ export function DashboardNav({ user }: { user?: any }) {
         </div>
       )}
       {changingPassword && <ChangePasswordModal onClose={() => setChangingPassword(false)} />}
+      {botSettings && session?.hotelId && <BotSettingsModal hotelId={session.hotelId} onClose={() => setBotSettings(false)} />}
     </header>
   );
 }

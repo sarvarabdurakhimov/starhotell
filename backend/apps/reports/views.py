@@ -58,3 +58,50 @@ class RevenueReportView(APIView):
             'total_revenue': str(total_revenue),
             'bookings_by_status': list(booking_counts),
         })
+
+
+class OccupancyTrendView(APIView):
+    """GET .../reports/occupancy/trend/?days=30 — rooms occupied each night of the last N days (hotel time).
+
+    Past nights count guests who already left too (checked out), not only those still in the house.
+    """
+    permission_classes = [IsHotelManager]
+
+    def get(self, request, hotel_id):
+        from datetime import timedelta
+        from zoneinfo import ZoneInfo
+        from django.utils import timezone
+        from apps.hotels.models import Hotel
+
+        try:
+            days = min(max(int(request.query_params.get('days', 30)), 7), 90)
+        except ValueError:
+            days = 30
+        hotel = Hotel.objects.filter(pk=hotel_id).first()
+        try:
+            today = timezone.localtime(timezone.now(), ZoneInfo(hotel.timezone)).date()
+        except Exception:
+            today = timezone.localdate()
+        first = today - timedelta(days=days - 1)
+
+        total = Room.objects.filter(hotel_id=hotel_id).count()
+        stays = Booking.objects.filter(
+            hotel_id=hotel_id,
+            status__in=[BookingStatus.CONFIRMED, BookingStatus.CHECKED_IN, BookingStatus.CHECKED_OUT],
+            check_in__lte=today, check_out__gt=first,
+        ).values_list('room_id', 'check_in', 'check_out')
+
+        rooms_by_night = {first + timedelta(days=i): set() for i in range(days)}
+        for room_id, check_in, check_out in stays:
+            night = max(check_in, first)
+            while night < check_out and night <= today:
+                rooms_by_night[night].add(room_id)
+                night += timedelta(days=1)
+
+        points = [{
+            'date': d.isoformat(),
+            'occupied': len(r),
+            'percent': round(len(r) / total * 100, 1) if total else 0.0,
+        } for d, r in rooms_by_night.items()]
+        avg = round(sum(p['percent'] for p in points) / len(points), 1) if points else 0.0
+        return Response({'total_rooms': total, 'average_percent': avg, 'days': points})

@@ -552,6 +552,12 @@ def reset_dialog(c: Ctx):
 
 def on_message(bot: BotConfig, msg: dict):
     if msg.get('chat', {}).get('type') != 'private':
+        # In the managers' group: "/chatid" tells the owner the number to paste into the panel
+        if (msg.get('text') or '').strip().split('@')[0] == '/chatid':
+            TelegramAPI(bot.token).call('sendMessage', chat_id=msg['chat']['id'],
+                                        text=f"Bu guruh ID'si: <code>{msg['chat']['id']}</code>\n"
+                                             f"Uni panelda «Telegram bot» oynasidagi «Menejerlar chati» maydoniga kiriting.",
+                                        parse_mode='HTML')
         return
     chat = _chat_for(bot, msg.get('from', {}), msg['chat']['id'])
     c = Ctx(bot, chat)

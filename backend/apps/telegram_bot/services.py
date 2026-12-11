@@ -523,6 +523,9 @@ def _remind_once(booking: Booking, kind: str) -> bool:
     return created
 
 
+REMIND_FROM_HOUR, REMIND_UNTIL_HOUR = 9, 22  # hotel's local time
+
+
 def send_reminders(now=None) -> int:
     """Tell Telegram guests: the day before arrival (address, check-in time), on the morning of departure
     (check-out time, with the bill), and once more a day after leaving if they have not rated the stay."""
@@ -541,7 +544,10 @@ def send_reminders(now=None) -> int:
         check_out_time = s.check_out_time.strftime('%H:%M') if s and s.check_out_time else '11:00'
         mine = Booking.objects.filter(hotel_id=hotel.id, telegram_chat__bot=bot).select_related('telegram_chat', 'room')
 
-        for b in mine.filter(status=BookingStatus.CONFIRMED, check_in=today + timedelta(days=1)):
+        # Arrival and review messages wait for the daytime: never a ping to a guest at midnight
+        daytime = REMIND_FROM_HOUR <= local.hour < REMIND_UNTIL_HOUR
+        arriving = mine.filter(status=BookingStatus.CONFIRMED, check_in=today + timedelta(days=1)) if daytime else []
+        for b in arriving:
             if _remind_once(b, 'arrival'):
                 chat = b.telegram_chat
                 address = ', '.join(x for x in [hotel.address_line1, hotel.city] if x) or '—'
@@ -561,7 +567,7 @@ def send_reminders(now=None) -> int:
 
         left = mine.filter(status=BookingStatus.CHECKED_OUT, review__isnull=True,
                            actual_check_out__lte=now - timedelta(days=1),
-                           actual_check_out__gte=now - timedelta(days=3))
+                           actual_check_out__gte=now - timedelta(days=3)) if daytime else []
         for b in left:
             if _remind_once(b, 'review'):
                 ask_review(b)

@@ -221,6 +221,15 @@ class TestReminders:
         assert bot_svc.send_reminders(now) == 0
         assert any('Ertaga sizni kutamiz' in x and ctx['booking'].reference in x for x in to_guest(ctx))
 
+    def test_arrival_reminder_waits_for_the_morning(self, hotel_with_guest):
+        ctx = hotel_with_guest
+        today, night = self._now(ctx, 0)
+        Booking.objects.filter(pk=ctx['booking'].pk).update(check_in=today + timedelta(days=1),
+                                                            check_out=today + timedelta(days=3))
+        assert bot_svc.send_reminders(night.replace(minute=5)) == 0
+        assert bot_svc.send_reminders(night.replace(hour=23)) == 0
+        assert bot_svc.send_reminders(night.replace(hour=9)) == 1
+
     def test_checkout_reminder_in_the_morning_only(self, hotel_with_guest):
         ctx = hotel_with_guest
         today, night = self._now(ctx, 5)

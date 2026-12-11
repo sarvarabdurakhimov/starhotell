@@ -7,6 +7,7 @@ import { apiClient } from "@/lib/api/client";
 import { BOOKING_STATUS, CURRENCY_LABEL, somNumber } from "@/lib/api/helpers";
 import type { Hotel } from "@/types";
 import { ExpensesSection } from "@/components/reports/ExpensesSection";
+import { OccupancyChart } from "@/components/reports/OccupancyChart";
 import {
   IconCalendar,
   IconChartBar,
@@ -135,6 +136,8 @@ export default function ReportsPage() {
           </div>
         </div>
       </div>
+
+      <OccupancyChart />
 
       {/* Reservation Distribution Breakdown */}
       <div className="bg-white rounded border border-stone-200 p-6 shadow-sm">
