@@ -1,4 +1,8 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+// Login / sign-up: useful pages, but not search results
+export const metadata: Metadata = { robots: { index: false, follow: true } };
 
 export default function AuthLayout({
   children,

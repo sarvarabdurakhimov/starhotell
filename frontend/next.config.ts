@@ -6,6 +6,10 @@ const nextConfig: NextConfig = {
   outputFileTracingRoot: path.join(__dirname),
   // Django's API paths end in "/": Next must not redirect them before the /api proxy below
   skipTrailingSlashRedirect: true,
+  // Browsers and some crawlers ask for /favicon.ico; the icon lives at /icon.png
+  async redirects() {
+    return [{ source: "/favicon.ico", destination: "/icon.png", permanent: true }];
+  },
   async rewrites() {
     const backendUrl = process.env.BACKEND_URL || "http://127.0.0.1:8000";
     return [

@@ -1,12 +1,44 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Providers } from "@/components/providers";
 import { PageTransitionProvider } from "@/components/PageTransitionProvider";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "StarHotel — Mehmonxona boshqaruv tizimi",
-  description: "O'zbekistondagi zamonaviy multi-tenant mehmonxona boshqaruv platformasi",
+  metadataBase: new URL(SITE_URL),
+  title: { default: SITE_TITLE, template: `%s | ${SITE_NAME}` },
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  keywords: [
+    "mehmonxona boshqaruv dasturi",
+    "mehmonxona dasturi",
+    "hotel boshqaruv tizimi",
+    "mehmon uyi dasturi",
+    "hostel dasturi",
+    "onlayn bron",
+    "Telegram bot bron",
+    "PMS O'zbekiston",
+    "программа для гостиницы",
+  ],
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: SITE_NAME,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    locale: "uz_UZ",
+  },
+  twitter: { card: "summary_large_image", title: SITE_TITLE, description: SITE_DESCRIPTION },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
+  formatDetection: { telephone: false },
+  // Search Console / Yandex Webmaster ownership codes (public by design), set at build time
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+    yandex: process.env.NEXT_PUBLIC_YANDEX_VERIFICATION || undefined,
+  },
 };
+
+export const viewport: Viewport = { themeColor: "#1c1917" };
 
 export default function RootLayout({
   children,
