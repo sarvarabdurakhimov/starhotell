@@ -8,6 +8,10 @@ export const SITE_DESCRIPTION =
   "Mehmonxona va mehmon uylari uchun onlayn dastur: bronlar, xonalar va tozalash nazorati, Telegram bot orqali bron, " +
   "to'lovlar, xarajatlar va kunlik hisobotlar. O'zbek tilida, telefonda ham ishlaydi.";
 
+// Proves to Google Search Console that the site is ours. Public by design; removing it loses the verification.
+export const GOOGLE_SITE_VERIFICATION =
+  process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "FbZqYpMeEVBducIqOu2awspvtNj93WCRRCzHJqC0JlI";
+
 export const PRICING = [
   { key: "small", name: "Kichik", price: 490000, rooms: "20 tagacha xona" },
   { key: "standard", name: "Standart", price: 1200000, rooms: "80 tagacha xona" },

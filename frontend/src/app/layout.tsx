@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Providers } from "@/components/providers";
 import { PageTransitionProvider } from "@/components/PageTransitionProvider";
-import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
+import { YandexMetrika } from "@/components/YandexMetrika";
+import { GOOGLE_SITE_VERIFICATION, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
   formatDetection: { telephone: false },
   // Search Console / Yandex Webmaster ownership codes (public by design), set at build time
   verification: {
-    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+    google: GOOGLE_SITE_VERIFICATION,
     yandex: process.env.NEXT_PUBLIC_YANDEX_VERIFICATION || undefined,
   },
 };
@@ -61,6 +62,7 @@ export default function RootLayout({
             {children}
           </PageTransitionProvider>
         </Providers>
+        <YandexMetrika />
       </body>
     </html>
   );
