@@ -241,3 +241,6 @@ haqiqiy bazada ishga tushiradi (qaytarib bo'lmaydi) — oldin zaxira nusxa.
   - Brauzer belgisi: `src/app/icon.png` (512) va `src/app/apple-icon.png` (180).
   - Logotip qo'yilgan joylar: panel yuqori paneli, bosh sahifa (sarlavha va pastki qism), kirish sahifasi, `/learning`.
   - Serverga (Railway frontend) hali chiqarilmagan.
+- 16-vazifa (2026-12-11): Logotip yana almashtirildi: qora fon, oq binolar, oltin yulduz va "StarHotel" yozuvi.
+  Fayllar: `public/logo.png`, `public/hero-hotel.png`, `src/app/icon.png`, `src/app/apple-icon.png`
+  (panel, bosh sahifa, kirish sahifasi va brauzer belgisi shu fayllardan oladi). Serverga hali chiqarilmagan.
