@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { usePanel } from "@/lib/panel-context";
 import { useQuery } from "@tanstack/react-query";
-import Link from "next/link";
 import { apiClient } from "@/lib/api/client";
 import { CURRENCY_LABEL, money, somNumber, localDate } from "@/lib/api/helpers";
 import { Hotel, ExecutiveReportData } from "@/types";
@@ -14,7 +13,6 @@ import {
   IconArrowDownRight,
   IconArrowUpRight,
   IconBed,
-  IconBriefcase,
   IconBuildingCommunity,
   IconCalendar,
   IconCircleCheck,
@@ -32,7 +30,7 @@ import {
 
 export default function HotelDashboardPage() {
   const router = useRouter();
-  const { hotelId, role, base } = usePanel();
+  const { hotelId, role } = usePanel();
 
   const [dateFilter, setDateFilter] = useState<"today" | "last_7_days" | "this_month" | "last_month" | "custom">("this_month");
   const [customStart, setCustomStart] = useState<string>(() => {
@@ -354,9 +352,9 @@ export default function HotelDashboardPage() {
       </div>
 
       {/* 3. TRENDS & FINANCIAL AUDIT BREAKDOWN */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div>
         {/* Trend grafiki / jadvali */}
-        <div className="lg:col-span-8 bg-white p-5 rounded border border-stone-200 shadow-sm space-y-4">
+        <div className="bg-white p-5 rounded border border-stone-200 shadow-sm space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-stone-200">
             <h3 className="font-serif font-bold text-stone-900 text-sm">Dinamika</h3>
           </div>
@@ -395,31 +393,6 @@ export default function HotelDashboardPage() {
                 })}
               </tbody>
             </table>
-          </div>
-        </div>
-
-        {/* Tezkor Boshqaruv & Konfiguratsiyaga Havolalar */}
-        <div className="lg:col-span-4 space-y-4">
-          <div className="bg-stone-50 p-5 rounded border border-stone-300 shadow-sm space-y-3">
-            <h3 className="font-serif font-bold text-stone-900 text-sm flex items-center gap-2">
-              <IconBriefcase className="w-4 h-4 text-amber-700" /> Bo&apos;limlar
-            </h3>
-
-            <div className="space-y-2 pt-2 border-t border-stone-200">
-              <Link
-                href={`${base}/rooms`}
-                className="flex items-center justify-between p-2.5 bg-white hover:bg-stone-100 rounded border border-stone-200 text-xs font-semibold text-stone-900 transition"
-              >
-                <span>Xonalar va narxlar</span>
-              </Link>
-
-              <Link
-                href={`${base}/reports`}
-                className="flex items-center justify-between p-2.5 bg-white hover:bg-stone-100 rounded border border-stone-200 text-xs font-semibold text-stone-900 transition"
-              >
-                <span>Audit va hisobotlar</span>
-              </Link>
-            </div>
           </div>
         </div>
       </div>
