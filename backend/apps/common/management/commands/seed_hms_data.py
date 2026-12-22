@@ -1,4 +1,6 @@
 """Django management command to populate initial demo data for testing."""
+import os
+import secrets
 from datetime import date, timedelta
 from decimal import Decimal
 from django.core.management.base import BaseCommand
@@ -14,6 +16,23 @@ from apps.housekeeping.models import HousekeepingTask, HousekeepingStatus
 from apps.payments.models import Payment, PaymentStatus
 
 
+def _set_seed_password(user, created, env_name, shown):
+    """Set the password from env, or a random one for a new account.
+
+    Existing accounts keep their password unless the env var is given,
+    so re-running the seed never resets a real password.
+    """
+    password = os.environ.get(env_name)
+    if password:
+        user.set_password(password)
+        user.save()
+    elif created:
+        password = secrets.token_urlsafe(12)
+        user.set_password(password)
+        user.save()
+        shown.append(f'{user.email} / {password}')
+
+
 class Command(BaseCommand):
     help = 'Seeds database with realistic multi-tenant hotel management demo data.'
 
@@ -22,7 +41,8 @@ class Command(BaseCommand):
         self.stdout.write(self.style.NOTICE('Starting HMS demo data seeding...'))
 
         # 1. Superuser
-        admin, _ = User.objects.get_or_create(
+        shown = []
+        admin, created = User.objects.get_or_create(
             email='admin@hms.com',
             defaults={
                 'first_name': 'Tizim',
@@ -32,11 +52,10 @@ class Command(BaseCommand):
                 'is_email_verified': True,
             }
         )
-        admin.set_password('AdminPassword123!')
-        admin.save()
+        _set_seed_password(admin, created, 'SEED_ADMIN_PASSWORD', shown)
 
         # 2. Hotel Owner & Staff
-        owner, _ = User.objects.get_or_create(
+        owner, created = User.objects.get_or_create(
             email='owner@silkroad.com',
             defaults={
                 'first_name': 'Akmal',
@@ -44,10 +63,9 @@ class Command(BaseCommand):
                 'is_email_verified': True,
             }
         )
-        owner.set_password('OwnerPassword123!')
-        owner.save()
+        _set_seed_password(owner, created, 'SEED_OWNER_PASSWORD', shown)
 
-        manager, _ = User.objects.get_or_create(
+        manager, created = User.objects.get_or_create(
             email='manager@silkroad.com',
             defaults={
                 'first_name': 'Malika',
@@ -55,8 +73,7 @@ class Command(BaseCommand):
                 'is_email_verified': True,
             }
         )
-        manager.set_password('ManagerPassword123!')
-        manager.save()
+        _set_seed_password(manager, created, 'SEED_MANAGER_PASSWORD', shown)
 
         # 3. Demo Hotel
         hotel, created = Hotel.objects.get_or_create(
@@ -192,9 +209,7 @@ class Command(BaseCommand):
         )
 
         self.stdout.write(self.style.SUCCESS(
-            'Demo data seeded successfully!\n'
-            'Admin: admin@hms.com / AdminPassword123!\n'
-            'Owner: owner@silkroad.com / OwnerPassword123!\n'
-            'Manager: manager@silkroad.com / ManagerPassword123!\n'
-            'Hotel: Silk Road Palace Samarkand (/hotels/1)'
+            'Demo data seeded successfully! Hotel: Silk Road Palace Samarkand'
         ))
+        for line in shown:
+            self.stdout.write(f'New account: {line}')
